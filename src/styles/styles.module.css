@@ -1,0 +1,21 @@
+.cmd {
+    margin: 0;
+    padding: 24px 0 12px 3px;
+    font-family: var(--cmd);
+    font-size: 15px;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.notepad {
+    font-family: monospace;
+    background: #fff;
+    box-shadow:
+        inset -1px -1px #fff,
+        inset 1px 1px grey,
+        inset -2px -2px #dfdfdf,
+        inset 2px 2px #0a0a0a;
+    display: block;
+    margin: 0;
+    padding: 12px 8px;
+}
