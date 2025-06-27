@@ -32,8 +32,8 @@ export default function Socials({ extraWindowClasses }: Props) {
       src: mastodon,
       link: "https://becker.pizza/@chris",
     },
-  ].map((image, index) => (
-    <Link key={index} href={image.link} target="_blank">
+  ].map((image) => (
+    <Link key={new URL(image.link).hostname} href={image.link} target="_blank">
       <Image src={image.src} alt="Link to foo" className="min-w-10" />
     </Link>
   ));

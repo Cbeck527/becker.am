@@ -16,18 +16,12 @@ export default function Home() {
           </p>
           <br />
           C:\WINDOWS\SYSTEM32&gt; CHRIS_BECKER.EXE
-          <br />
-          🖥 Infrastructure @ Ro
-          <br />
-          📸 Photographer
-          <br />
-          🐶 Dog dad
-          <br />
-          🔧 Tinkerer
-          <br />
-          📍 PHL
-          <br />
-          🔐 70FA 7961 EA5F 66A9
+          <br />🖥 Infrastructure @ Ro
+          <br />📸 Photographer
+          <br />🐶 Dog dad
+          <br />🔧 Tinkerer
+          <br />📍 PHL
+          <br />🔐 70FA 7961 EA5F 66A9
         </Cmd>
         <Socials extraWindowClasses="justify-self-center" />
       </div>

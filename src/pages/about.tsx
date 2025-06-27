@@ -1,3 +1,6 @@
+// biome-ignore-all lint/a11y/noNoninteractiveElementToInteractiveRole: required by 98.css
+// biome-ignore-all lint/a11y/useFocusableInteractive:  required by 98.css
+// biome-ignore-all lint/a11y/useValidAnchor:  required by 98.css
 import { useState } from "react";
 import Image from "next/image";
 import CBWA from "./cbwa.png";

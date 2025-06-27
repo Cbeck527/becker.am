@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import Window from "@/components/window";
 
@@ -8,64 +8,82 @@ import historyOfTheInternetImage from "@/images/talks/history_of_the_internet.pn
 import isMyTrainFuckedImage from "@/images/talks/is_my_train_fucked.png";
 import theTerminalAndYouImage from "@/images/talks/theterminalandyou.png";
 
-const talks = [
+type TalkLink = {
+  text: string;
+  href: string;
+};
+
+type Talk = {
+  topic: string;
+  location: string;
+  links: TalkLink[];
+  src: StaticImageData;
+  alt: string;
+};
+
+const talks: Talk[] = [
   {
     topic: "A Brief History of the Internet",
     location: "Betterment's #BetterDev",
-    links: {
-      Youtube: "https://www.youtube.com/watch?v=IThL1-OsvuQ&t=838s",
-      Slides: "foo.pdf",
-    },
+    links: [
+      {
+        text: "Youtube",
+        href: "https://www.youtube.com/watch?v=IThL1-OsvuQ&t=838s",
+      },
+      { text: "Slides", href: "foo.pdf" },
+    ],
     src: historyOfTheInternetImage,
     alt: "A Brief History of the Internet @ Betterment's #BetterDev",
   },
   {
     topic: "Is My Train Fucked?",
     location: "Hack && Tell",
-    links: {
-      Github:
-        "https://github.com/hackandtell/wrapup/blob/master/nyc/round-38-wrapup.md#chris-becker---is-my-train-fucked",
-      Slides: "foo.pdf",
-    },
+    links: [
+      {
+        text: "Github",
+        href: "https://github.com/hackandtell/wrapup/blob/master/nyc/round-38-wrapup.md#chris-becker---is-my-train-fucked",
+      },
+      { text: "Slides", href: "foo.pdf" },
+    ],
     src: isMyTrainFuckedImage,
     alt: "Is My Train Fucked? @ Hack && Tell",
   },
   {
     topic: "The Dishwasher App",
     location: "Amazon Alexa Meetup",
-    links: { Slides: "foo.pdf" },
+    links: [{ text: "Slides", href: "foo.pdf" }],
     src: dishwasherMeetupImage,
     alt: "Amazon Alexa Meetup - The Dishwasher App",
   },
   {
     topic: "Decision Fatigue",
     location: "Warby Parker Lightning Talk Series",
-    links: { Slides: "foo.pdf" },
+    links: [{ text: "Slides", href: "foo.pdf" }],
     src: decisionFatigueImage,
     alt: "Warby Parker Lightning Talk - Decision Fatigue",
   },
   {
     topic: "The Terminal && You",
     location: "Warby Parker Lightning Talk Series",
-    links: { Youtube: "https://www.youtube.com/watch?v=JJoFlTDEaV0" },
+    links: [
+      { text: "Youtube", href: "https://www.youtube.com/watch?v=JJoFlTDEaV0" },
+    ],
     src: theTerminalAndYouImage,
     alt: "Warby Parker Lightning Talk - The Terminal && You",
   },
 ];
 
-function renderLinks(links: Record<string, string | undefined>) {
+function renderLinks(links: TalkLink[]) {
   if (!links) return null;
 
-  return Object.entries(links)
-    .filter(([, url]) => url !== undefined)
-    .map(([label, url], index, filteredEntries) => (
-      <span key={label}>
-        <Link href={url!} target="_blank" rel="noopener noreferrer">
-          {label}
-        </Link>
-        {index < filteredEntries.length - 1 && ", "}
-      </span>
-    ));
+  return links.map((link, index) => (
+    <span key={link.text}>
+      <Link href={link.href} target="_blank" rel="noopener noreferrer">
+        {link.text}
+      </Link>
+      {index < links.length - 1 && ", "}
+    </span>
+  ));
 }
 
 export default function Talks() {
@@ -87,8 +105,8 @@ export default function Talks() {
               </tr>
             </thead>
             <tbody>
-              {talks.map((talk, index) => (
-                <tr className="text-wrap" key={index}>
+              {talks.map((talk) => (
+                <tr className="text-wrap" key={talk.topic}>
                   <td>{talk.topic}</td>
                   <td>{talk.location}</td>
                   <td>{renderLinks(talk.links)}</td>

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Window from "@/components/window";
 
 import img1 from "@/images/photography/31710024.jpg";
@@ -8,7 +8,13 @@ import img4 from "@/images/photography/MG_6238.jpg";
 import img5 from "@/images/photography/MG_6372-1.jpg";
 import img6 from "@/images/photography/MG_6712.jpg";
 
-const images = [
+type Photo = {
+  src: StaticImageData;
+  title: string;
+  alt: string;
+};
+
+const images: Photo[] = [
   {
     src: img1,
     title: "31710024.jpg",
@@ -40,8 +46,8 @@ const images = [
 export default function Photos() {
   return (
     <div className="flex flex-wrap gap-1 md:gap-3 md:w-3/4">
-      {images.map((image, index) => (
-        <Window key={index} title={image.title}>
+      {images.map((image) => (
+        <Window key={image.title} title={image.title}>
           <Image src={image.src} alt={image.alt} />
         </Window>
       ))}

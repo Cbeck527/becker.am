@@ -75,8 +75,8 @@ export default function Projects() {
               </tr>
             </thead>
             <tbody>
-              {projects.map((project, index) => (
-                <tr key={index}>
+              {projects.map((project) => (
+                <tr key={project.title}>
                   <td>{project.title}</td>
                   <td>{project.description}</td>
                   <td>
