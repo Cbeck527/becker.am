@@ -1,8 +1,11 @@
-const defaultUppercase = false;
+import WindowButtonComponent, {
+  type WindowButton,
+} from "@/components/windowButton";
 
 interface Props {
   title: string;
   children: React.ReactNode;
+  buttons?: WindowButton[];
 
   extraWindowClasses?: string;
   extraWindowBodyClasses?: string;
@@ -11,14 +14,20 @@ interface Props {
 
 export default function Window({
   title,
-  uppercase = defaultUppercase,
+  uppercase = false,
+  buttons,
   extraWindowClasses,
   extraWindowBodyClasses,
   children,
 }: Props) {
-  if (uppercase) {
-    title = title.toUpperCase();
-  }
+  const windowTitle = uppercase ? title.toUpperCase() : title;
+  const defaultButtons: WindowButton[] = [
+    { type: "minimize" },
+    { type: "maximize", disabled: true },
+    { type: "close", disabled: true },
+  ];
+  const windowButtons = buttons || defaultButtons;
+
   let windowClasses = "window w-full md:w-fit h-fit";
   if (extraWindowClasses) {
     windowClasses += ` ${extraWindowClasses}`;
@@ -30,11 +39,15 @@ export default function Window({
   return (
     <div className={windowClasses}>
       <div className="title-bar">
-        <div className="title-bar-text">{title}</div>
+        <div className="title-bar-text">{windowTitle}</div>
         <div className="title-bar-controls">
-          <button type="button" aria-label="Minimize"></button>
-          <button type="button" aria-label="Maximize"></button>
-          <button type="button" aria-label="Close"></button>
+          {windowButtons.map((button, index) => (
+            <WindowButtonComponent
+              key={`${button.type}-${index}`}
+              button={button}
+              index={index}
+            />
+          ))}
         </div>
       </div>
       <div className={windowBodyClasses}>{children}</div>

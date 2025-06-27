@@ -1,14 +1,16 @@
 import NavButton from "@/components/navButton";
 import Window from "@/components/window";
+import { WindowButton } from "./windowButton";
 
 interface Props {
   title?: string;
 }
 
 export default function Nav({ title = "navigation.exe" }: Props) {
+  const buttons: WindowButton[] = [{ type: "close", disabled: true }];
   return (
     <nav>
-      <Window title={title}>
+      <Window title={title} buttons={buttons}>
         <div className="flex flex-wrap gap-1 justify-center">
           <NavButton text="Home" link="/" />
           <NavButton text="About Me" link="/about" />
