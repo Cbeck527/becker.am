@@ -6,10 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "tsc": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "lint": "biome check",
+    "tsc": "tsc --noEmit"
   },
   "dependencies": {
     "98.css": "^0.1.21",
@@ -18,16 +16,13 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.0.6",
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4.1.8",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "15.3.3",
-    "eslint-config-prettier": "^10.1.5",
     "postcss": "^8.5.4",
-    "prettier": "^3.5.3",
     "tailwindcss": "^4.1.8",
     "typescript": "^5"
   }
