@@ -22,7 +22,6 @@ export default function Window({
 }: Props) {
   const windowTitle = uppercase ? title.toUpperCase() : title;
   const defaultButtons: WindowButton[] = [
-    { type: "minimize" },
     { type: "maximize", disabled: true },
     { type: "close", disabled: true },
   ];
