@@ -1,6 +1,6 @@
 import NavButton from "@/components/navButton";
 import Window from "@/components/window";
-import { WindowButton } from "./windowButton";
+import type { WindowButton } from "@/components/windowButton";
 
 interface Props {
   title?: string;
