@@ -44,7 +44,6 @@ export default function Window({
             <WindowButtonComponent
               key={`${button.type}-${index}`}
               button={button}
-              index={index}
             />
           ))}
         </div>

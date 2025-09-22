@@ -7,10 +7,12 @@ import CBWA from "./cbwa.png";
 import Window from "@/components/window";
 import styles from "@/styles/styles.module.css";
 
-export default function About() {
-  const [activeTab, setActiveTab] = useState("Experience");
+type TabName = "Experience" | "Skills" | "Education" | "Certifications";
 
-  const tabContent = {
+export default function About() {
+  const [activeTab, setActiveTab] = useState<TabName>("Experience");
+
+  const tabContent: Record<TabName, React.ReactNode> = {
     Experience: (
       <ul className="tree-view">
         <li>
@@ -158,62 +160,37 @@ export default function About() {
     ),
   };
 
-  const handleTabClick = (tabName: string) => {
+  const tabs: TabName[] = [
+    "Experience",
+    "Skills",
+    "Education",
+    "Certifications",
+  ];
+
+  const handleTabClick = (tabName: TabName) => {
     setActiveTab(tabName);
   };
+
   return (
     <>
       <Window title="cv.exe" extraWindowClasses="md:min-w-150">
         <menu role="tablist">
-          <li role="tab" aria-selected={activeTab === "Experience"}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleTabClick("Experience");
-              }}
-            >
-              Experience
-            </a>
-          </li>
-          <li role="tab" aria-selected={activeTab === "Skills"}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleTabClick("Skills");
-              }}
-            >
-              Skills
-            </a>
-          </li>
-          <li role="tab" aria-selected={activeTab === "Education"}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleTabClick("Education");
-              }}
-            >
-              Education
-            </a>
-          </li>
-          <li role="tab" aria-selected={activeTab === "Certifications"}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleTabClick("Certifications");
-              }}
-            >
-              Certifications
-            </a>
-          </li>
+          {tabs.map((tabName) => (
+            <li key={tabName} role="tab" aria-selected={activeTab === tabName}>
+              <a
+                href="#"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleTabClick(tabName);
+                }}
+              >
+                {tabName}
+              </a>
+            </li>
+          ))}
         </menu>
         <div className="window" role="tabpanel">
-          <div className="window-body">
-            {tabContent[activeTab as keyof typeof tabContent]}
-          </div>
+          <div className="window-body">{tabContent[activeTab]}</div>
         </div>
       </Window>
       <div className="grid grid-rows-auto content-start w-full gap-1 md:max-w-200 md:gap-6">

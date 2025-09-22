@@ -13,7 +13,6 @@ export type WindowButton = {
 
 interface WindowButtonProps {
   button: WindowButton;
-  index: number;
 }
 
 const getAriaLabel = (type: WindowButtonType): string => {
@@ -29,14 +28,13 @@ const getAriaLabel = (type: WindowButtonType): string => {
     case "restore":
       return "Restore";
     default:
-      return "";
+      throw new Error(`Unknown window button type: ${type}`);
   }
 };
 
-export default function WindowButton({ button, index }: WindowButtonProps) {
+export default function WindowButton({ button }: WindowButtonProps) {
   return (
     <button
-      key={`${button.type}-${index}`}
       type="button"
       aria-label={getAriaLabel(button.type)}
       disabled={button.disabled}

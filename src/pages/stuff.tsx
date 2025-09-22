@@ -1,57 +1,45 @@
 import Image from "next/image";
 import Window from "@/components/window";
 
-import controlcImage from "@/images/projects/controlc.png";
-import dishesImage from "@/images/projects/dishes.png";
 import imtfImage from "@/images/projects/ismytrainfucked.png";
 import rabbitsayImg from "@/images/projects/rabbitsay.png";
 
 const projects = [
   {
-    src: controlcImage,
-    title: "Control-C",
-    alt: "Silhouette of person with surfboard at sunset",
+    src: rabbitsayImg,
+    title: "RabbitSay",
+    alt: "RabbitSay - ASCII art generator with rabbit character",
     description: (
       <p>
-        <a href="http://www.controlc.fm">controlc.fm</a>
+        <a href="http://www.rabbitsay.wtf/">rabbitsay.wtf</a>
         <br />
-        Logic Pro X
+        Rust
       </p>
     ),
   },
   {
-    src: dishesImage,
-    title: "Dishes.io",
-    alt: "Silhouette of person with surfboard at sunset",
+    src: rabbitsayImg, // TODO: Add proper RCT bot image
+    title: "Rollercoaster Tycoon Park Bot",
+    alt: "Rollercoaster Tycoon Park Bot - Bluesky bot that posts RCT content",
     description: (
       <p>
-        <a href="http://www.dishes.io">dishes.io</a>
+        <a href="https://bsky.app/profile/rctpark.bsky.social">
+          bsky.app/rctpark
+        </a>
         <br />
-        Python, AWS Alexa
+        Go
       </p>
     ),
   },
   {
     src: imtfImage,
     title: "Is My Train Fucked",
-    alt: "Silhouette of person with surfboard at sunset",
+    alt: "Is My Train Fucked - Real-time NYC subway status checker",
     description: (
       <p>
         <a href="http://ismytrainfucked.com">ismytrainfucked.com</a>
         <br />
         Python, Lambda, S3
-      </p>
-    ),
-  },
-  {
-    src: rabbitsayImg,
-    title: "RabbitSay",
-    alt: "Silhouette of person with surfboard at sunset",
-    description: (
-      <p>
-        <a href="http://www.rabbitsay.wtf/">rabbitsay.wtf</a>
-        <br />
-        Python
       </p>
     ),
   },
