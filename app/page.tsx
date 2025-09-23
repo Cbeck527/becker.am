@@ -1,13 +1,13 @@
-import Image from "next/image";
-import ProfileImage from "./mebw.jpg";
-import Window from "@/components/window";
-import Cmd from "@/components/cmd";
-import Socials from "@/components/socials";
+import Image from 'next/image';
+import Cmd from '@/components/cmd';
+import Socials from '@/components/socials';
+import Window from '@/components/window';
+import ProfileImage from './mebw.jpg';
 
 export default function Home() {
   return (
     <>
-      <div className="grid grid-rows-auto content-center w-full gap-1 md:w-fit md:gap-6">
+      <div>
         <Cmd>
           <p>
             Microsoft(R) Windows 98
@@ -23,9 +23,9 @@ export default function Home() {
           <br />📍 PHL
           <br />🔐 70FA 7961 EA5F 66A9
         </Cmd>
-        <Socials extraWindowClasses="justify-self-center" />
+        <Socials />
       </div>
-      <Window title="chris_becker.jpeg" extraWindowClasses="md:max-w-120">
+      <Window title="chris_becker.jpeg">
         <Image
           src={ProfileImage}
           alt="A portrait of me, Chris becker, in black-and-white shot on film"

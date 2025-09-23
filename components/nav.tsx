@@ -1,13 +1,13 @@
-import NavButton from "@/components/navButton";
-import Window from "@/components/window";
-import type { WindowButton } from "@/components/windowButton";
+import NavButton from '@/components/navButton';
+import Window from '@/components/window';
+import type { WindowButton } from '@/components/windowButton';
 
 interface Props {
   title?: string;
 }
 
-export default function Nav({ title = "navigation.exe" }: Props) {
-  const buttons: WindowButton[] = [{ type: "close", disabled: true }];
+export default function Nav({ title = 'navigation.exe' }: Props) {
+  const buttons: WindowButton[] = [{ type: 'close', disabled: true }];
   return (
     <nav>
       <Window title={title} buttons={buttons}>

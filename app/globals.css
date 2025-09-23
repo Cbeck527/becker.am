@@ -1,5 +1,25 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "MSW98UI";
+  src: url("/fonts/MSW98UI-Regular.woff2") format("woff2");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MSW98UI";
+  src: url("/fonts/MSW98UI-Bold.woff2") format("woff2");
+  font-weight: bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-mono: Courier New, "monospace";
+}
+
 body {
   background-color: #008080;
 }
@@ -18,4 +38,22 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg width=%227%22 height=%223%22 viewBox=%220 0 7 3%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Crect x=%221%22 y=%221%22 width=%226%22 height=%222%22 fill=%22white%22/%3E%3Crect width=%226%22 height=%222%22 fill=%22%23808080%22/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: bottom 3px left 4px;
+}
+
+button,
+label,
+input,
+legend,
+textarea,
+select,
+option,
+table,
+ul.tree-view,
+.window,
+.title-bar,
+li[role="tab"] {
+  font-family: "MSW98UI", Arial, sans-serif;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 12px;
 }

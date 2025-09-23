@@ -1,6 +1,4 @@
-import WindowButtonComponent, {
-  type WindowButton,
-} from "@/components/windowButton";
+import WindowButtonComponent, { type WindowButton } from '@/components/windowButton';
 
 interface Props {
   title: string;
@@ -22,16 +20,16 @@ export default function Window({
 }: Props) {
   const windowTitle = uppercase ? title.toUpperCase() : title;
   const defaultButtons: WindowButton[] = [
-    { type: "maximize", disabled: true },
-    { type: "close", disabled: true },
+    { type: 'maximize', disabled: true },
+    { type: 'close', disabled: true },
   ];
   const windowButtons = buttons || defaultButtons;
 
-  let windowClasses = "window w-full md:w-fit h-fit";
+  let windowClasses = 'window w-full md:w-fit h-fit';
   if (extraWindowClasses) {
     windowClasses += ` ${extraWindowClasses}`;
   }
-  let windowBodyClasses = "window-body";
+  let windowBodyClasses = 'window-body';
   if (extraWindowBodyClasses) {
     windowBodyClasses += ` ${extraWindowBodyClasses}`;
   }
@@ -41,10 +39,7 @@ export default function Window({
         <div className="title-bar-text">{windowTitle}</div>
         <div className="title-bar-controls">
           {windowButtons.map((button, index) => (
-            <WindowButtonComponent
-              key={`${button.type}-${index}`}
-              button={button}
-            />
+            <WindowButtonComponent key={`${button.type}-${index}`} button={button} />
           ))}
         </div>
       </div>

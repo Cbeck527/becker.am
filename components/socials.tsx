@@ -1,11 +1,12 @@
-import Image from "next/image";
-import Link from "next/link";
-import Window from "@/components/window";
+import Image from 'next/image';
+import Link from 'next/link';
+import Window from '@/components/window';
 
-import bluesky from "../images/socials/bluesky.svg";
-import github from "../images/socials/github.svg";
-import linkedin from "../images/socials/linkedin.svg";
-import mastodon from "../images/socials/mastodon.svg";
+import bluesky from './social-icons/bluesky.svg';
+import github from './social-icons/github.svg';
+import linkedin from './social-icons/linkedin.svg';
+import mastodon from './social-icons/mastodon.svg';
+
 // boo, twitter :(
 // import twitter from "../images/socials/twitter.svg";
 
@@ -19,28 +20,28 @@ interface SocialLink {
 const SOCIAL_LINKS: SocialLink[] = [
   {
     src: bluesky,
-    link: "https://bsky.app/profile/becker.am",
-    alt: "Chris Becker on Bluesky",
-    name: "Bluesky",
+    link: 'https://bsky.app/profile/becker.am',
+    alt: 'Chris Becker on Bluesky',
+    name: 'Bluesky',
   },
   {
     src: github,
-    link: "https://github.com/Cbeck527/",
+    link: 'https://github.com/Cbeck527/',
     alt: "Chris Becker's GitHub profile",
-    name: "GitHub",
+    name: 'GitHub',
   },
   // { src: twitter, link: "https://twitter.com/cbeck527", alt: "Chris Becker on Twitter", name: "Twitter" },
   {
     src: linkedin,
-    link: "https://www.linkedin.com/in/christophermbecker/",
-    alt: "Chris Becker on LinkedIn",
-    name: "LinkedIn",
+    link: 'https://www.linkedin.com/in/christophermbecker/',
+    alt: 'Chris Becker on LinkedIn',
+    name: 'LinkedIn',
   },
   {
     src: mastodon,
-    link: "https://becker.pizza/@chris",
-    alt: "Chris Becker on Mastodon",
-    name: "Mastodon",
+    link: 'https://becker.pizza/@chris',
+    alt: 'Chris Becker on Mastodon',
+    name: 'Mastodon',
   },
 ];
 
@@ -53,8 +54,7 @@ export default function Socials({ extraWindowClasses }: Props) {
     <Window
       title="socials.exe"
       extraWindowClasses={extraWindowClasses}
-      extraWindowBodyClasses="flex gap-4 justify-around md:justify-between"
-    >
+      extraWindowBodyClasses="flex gap-4 justify-around md:justify-between">
       {SOCIAL_LINKS.map((social) => (
         <Link key={social.name} href={social.link} target="_blank">
           <Image src={social.src} alt={social.alt} className="min-w-10" />

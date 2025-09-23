@@ -1,9 +1,4 @@
-export type WindowButtonType =
-  | "minimize"
-  | "maximize"
-  | "close"
-  | "help"
-  | "restore";
+export type WindowButtonType = 'minimize' | 'maximize' | 'close' | 'help' | 'restore';
 
 export type WindowButton = {
   type: WindowButtonType;
@@ -17,16 +12,16 @@ interface WindowButtonProps {
 
 const getAriaLabel = (type: WindowButtonType): string => {
   switch (type) {
-    case "minimize":
-      return "Minimize";
-    case "maximize":
-      return "Maximize";
-    case "close":
-      return "Close";
-    case "help":
-      return "Help";
-    case "restore":
-      return "Restore";
+    case 'minimize':
+      return 'Minimize';
+    case 'maximize':
+      return 'Maximize';
+    case 'close':
+      return 'Close';
+    case 'help':
+      return 'Help';
+    case 'restore':
+      return 'Restore';
     default:
       throw new Error(`Unknown window button type: ${type}`);
   }

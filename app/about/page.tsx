@@ -1,16 +1,18 @@
 // biome-ignore-all lint/a11y/noNoninteractiveElementToInteractiveRole: required by 98.css
 // biome-ignore-all lint/a11y/useFocusableInteractive:  required by 98.css
 // biome-ignore-all lint/a11y/useValidAnchor:  required by 98.css
-import { useState } from "react";
-import Image from "next/image";
-import CBWA from "./cbwa.png";
-import Window from "@/components/window";
-import styles from "@/styles/styles.module.css";
+'use client';
 
-type TabName = "Experience" | "Skills" | "Education" | "Certifications";
+import Image from 'next/image';
+import { useState } from 'react';
+import Window from '@/components/window';
+import CBWA from './cbwa.png';
+import styles from './styles.module.css';
+
+type TabName = 'Experience' | 'Skills' | 'Education' | 'Certifications';
 
 export default function About() {
-  const [activeTab, setActiveTab] = useState<TabName>("Experience");
+  const [activeTab, setActiveTab] = useState<TabName>('Experience');
 
   const tabContent: Record<TabName, React.ReactNode> = {
     Experience: (
@@ -160,12 +162,7 @@ export default function About() {
     ),
   };
 
-  const tabs: TabName[] = [
-    "Experience",
-    "Skills",
-    "Education",
-    "Certifications",
-  ];
+  const tabs: TabName[] = ['Experience', 'Skills', 'Education', 'Certifications'];
 
   const handleTabClick = (tabName: TabName) => {
     setActiveTab(tabName);
@@ -182,8 +179,7 @@ export default function About() {
                 onClick={(e) => {
                   e.preventDefault();
                   handleTabClick(tabName);
-                }}
-              >
+                }}>
                 {tabName}
               </a>
             </li>
@@ -198,30 +194,24 @@ export default function About() {
           <div className={styles.notepad}>
             <p className="pb-2 text-sm/4">Hey There—</p>
             <p className="pb-2 text-sm/4">
-              I&apos;m currently a Staff Infrastructure Engineer at{" "}
-              <a href="https://ro.co">Ro</a>.
+              I&apos;m currently a Staff Infrastructure Engineer at <a href="https://ro.co">Ro</a>.
             </p>
             <p className="pb-2 text-sm/4">
-              After finishing my undergraduate degree at Syracuse University in
-              2013 I moved to New York City to start my career in technology.
+              After finishing my undergraduate degree at Syracuse University in 2013 I moved to New
+              York City to start my career in technology.
             </p>
             <p className="pb-2 text-sm/4">
-              Currently I&apos;m a member of a small team that manages the
-              development infrastructure, cloud instances, and dev tooling at
-              Ro.
+              Currently I&apos;m a member of a small team that manages the development
+              infrastructure, cloud instances, and dev tooling at Ro.
             </p>
             <p className="text-sm/4">
-              In my personal time, I like to take photos, build silly and
-              profane apps, and give talks at local meetups. I enjoy working on
-              passionate teams and breathing life into wacky ideas. I love to
-              combine technical and creative minds to see what can be built.
+              In my personal time, I like to take photos, build silly and profane apps, and give
+              talks at local meetups. I enjoy working on passionate teams and breathing life into
+              wacky ideas. I love to combine technical and creative minds to see what can be built.
             </p>
           </div>
         </Window>
-        <Window
-          title="chris_becker.gif"
-          extraWindowClasses="hidden md:block md:max-w-100"
-        >
+        <Window title="chris_becker.gif" extraWindowClasses="hidden md:block md:max-w-100">
           <Image src={CBWA} alt="1998-style word art that says Chris Becker" />
         </Window>
       </div>

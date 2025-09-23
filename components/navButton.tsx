@@ -1,4 +1,6 @@
-import Link from "next/link";
+'use client';
+
+import Link from 'next/link';
 
 interface Props {
   text: string;
@@ -6,11 +8,7 @@ interface Props {
   disabled?: boolean;
 }
 
-export default function NavButton({
-  text,
-  link = "",
-  disabled = false,
-}: Props) {
+export default function NavButton({ text, link = '', disabled = false }: Props) {
   const buttonContent = <div className="p-2 md:p-1">{text}</div>;
 
   // For disabled buttons or buttons without links
@@ -23,14 +21,13 @@ export default function NavButton({
   }
 
   // For external links (mailto, http, https)
-  if (link.startsWith("mailto:") || link.startsWith("http")) {
+  if (link.startsWith('mailto:') || link.startsWith('http')) {
     return (
       <button
         type="button"
         onClick={() => {
           window.location.href = link;
-        }}
-      >
+        }}>
         {buttonContent}
       </button>
     );

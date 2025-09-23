@@ -1,14 +1,14 @@
-import Image from "next/image";
-import Window from "@/components/window";
+import Image from 'next/image';
+import Window from '@/components/window';
 
-import imtfImage from "@/images/projects/ismytrainfucked.png";
-import rabbitsayImg from "@/images/projects/rabbitsay.png";
+import imtfImage from './img/ismytrainfucked.png';
+import rabbitsayImg from './img/rabbitsay.png';
 
 const projects = [
   {
     src: rabbitsayImg,
-    title: "RabbitSay",
-    alt: "RabbitSay - ASCII art generator with rabbit character",
+    title: 'RabbitSay',
+    alt: 'RabbitSay - ASCII art generator with rabbit character',
     description: (
       <p>
         <a href="http://www.rabbitsay.wtf/">rabbitsay.wtf</a>
@@ -19,13 +19,11 @@ const projects = [
   },
   {
     src: rabbitsayImg, // TODO: Add proper RCT bot image
-    title: "Rollercoaster Tycoon Park Bot",
-    alt: "Rollercoaster Tycoon Park Bot - Bluesky bot that posts RCT content",
+    title: 'Rollercoaster Tycoon Park Bot',
+    alt: 'Rollercoaster Tycoon Park Bot - Bluesky bot that posts RCT content',
     description: (
       <p>
-        <a href="https://bsky.app/profile/rctpark.bsky.social">
-          bsky.app/rctpark
-        </a>
+        <a href="https://bsky.app/profile/rctpark.bsky.social">bsky.app/rctpark</a>
         <br />
         Go
       </p>
@@ -33,8 +31,8 @@ const projects = [
   },
   {
     src: imtfImage,
-    title: "Is My Train Fucked",
-    alt: "Is My Train Fucked - Real-time NYC subway status checker",
+    title: 'Is My Train Fucked',
+    alt: 'Is My Train Fucked - Real-time NYC subway status checker',
     description: (
       <p>
         <a href="http://ismytrainfucked.com">ismytrainfucked.com</a>

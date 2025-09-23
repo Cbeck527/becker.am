@@ -1,12 +1,12 @@
-import Image, { type StaticImageData } from "next/image";
-import Link from "next/link";
-import Window from "@/components/window";
+import Image, { type StaticImageData } from 'next/image';
+import Link from 'next/link';
+import Window from '@/components/window';
 
-import decisionFatigueImage from "@/images/talks/decision_fatigue.png";
-import dishwasherMeetupImage from "@/images/talks/dishwasher_alexa_meetup.png";
-import historyOfTheInternetImage from "@/images/talks/history_of_the_internet.png";
-import isMyTrainFuckedImage from "@/images/talks/is_my_train_fucked.png";
-import theTerminalAndYouImage from "@/images/talks/theterminalandyou.png";
+import decisionFatigueImage from './img/decision_fatigue.png';
+import dishwasherMeetupImage from './img/dishwasher_alexa_meetup.png';
+import historyOfTheInternetImage from './img/history_of_the_internet.png';
+import isMyTrainFuckedImage from './img/is_my_train_fucked.png';
+import theTerminalAndYouImage from './img/theterminalandyou.png';
 
 type TalkLink = {
   text: string;
@@ -23,53 +23,51 @@ type Talk = {
 
 const talks: Talk[] = [
   {
-    topic: "A Brief History of the Internet",
+    topic: 'A Brief History of the Internet',
     location: "Betterment's #BetterDev",
     links: [
       {
-        text: "Youtube",
-        href: "https://www.youtube.com/watch?v=IThL1-OsvuQ&t=838s",
+        text: 'Youtube',
+        href: 'https://www.youtube.com/watch?v=IThL1-OsvuQ&t=838s',
       },
-      { text: "Slides", href: "/talks/history_of_the_internet.pdf" },
+      { text: 'Slides', href: '/talks/history_of_the_internet.pdf' },
     ],
     src: historyOfTheInternetImage,
     alt: "A Brief History of the Internet @ Betterment's #BetterDev",
   },
   {
-    topic: "Is My Train Fucked?",
-    location: "Hack && Tell",
+    topic: 'Is My Train Fucked?',
+    location: 'Hack && Tell',
     links: [
       {
-        text: "Github",
-        href: "https://github.com/hackandtell/wrapup/blob/master/nyc/round-38-wrapup.md#chris-becker---is-my-train-fucked",
+        text: 'Github',
+        href: 'https://github.com/hackandtell/wrapup/blob/master/nyc/round-38-wrapup.md#chris-becker---is-my-train-fucked',
       },
-      { text: "Slides", href: "/talks/is_my_train_fucked.pdf" },
+      { text: 'Slides', href: '/talks/is_my_train_fucked.pdf' },
     ],
     src: isMyTrainFuckedImage,
-    alt: "Is My Train Fucked? @ Hack && Tell",
+    alt: 'Is My Train Fucked? @ Hack && Tell',
   },
   {
-    topic: "The Dishwasher App",
-    location: "Amazon Alexa Meetup",
-    links: [{ text: "Slides", href: "/talks/dishwasher_alexa_meetup.pdf" }],
+    topic: 'The Dishwasher App',
+    location: 'Amazon Alexa Meetup',
+    links: [{ text: 'Slides', href: '/talks/dishwasher_alexa_meetup.pdf' }],
     src: dishwasherMeetupImage,
-    alt: "Amazon Alexa Meetup - The Dishwasher App",
+    alt: 'Amazon Alexa Meetup - The Dishwasher App',
   },
   {
-    topic: "Decision Fatigue",
-    location: "Warby Parker Lightning Talk Series",
-    links: [{ text: "Slides", href: "/talks/decision_fatigue.pdf" }],
+    topic: 'Decision Fatigue',
+    location: 'Warby Parker Lightning Talk Series',
+    links: [{ text: 'Slides', href: '/talks/decision_fatigue.pdf' }],
     src: decisionFatigueImage,
-    alt: "Warby Parker Lightning Talk - Decision Fatigue",
+    alt: 'Warby Parker Lightning Talk - Decision Fatigue',
   },
   {
-    topic: "The Terminal && You",
-    location: "Warby Parker Lightning Talk Series",
-    links: [
-      { text: "Youtube", href: "https://www.youtube.com/watch?v=JJoFlTDEaV0" },
-    ],
+    topic: 'The Terminal && You',
+    location: 'Warby Parker Lightning Talk Series',
+    links: [{ text: 'Youtube', href: 'https://www.youtube.com/watch?v=JJoFlTDEaV0' }],
     src: theTerminalAndYouImage,
-    alt: "Warby Parker Lightning Talk - The Terminal && You",
+    alt: 'Warby Parker Lightning Talk - The Terminal && You',
   },
 ];
 
@@ -81,7 +79,7 @@ function renderLinks(links: TalkLink[]) {
       <Link href={link.href} target="_blank" rel="noopener noreferrer">
         {link.text}
       </Link>
-      {index < links.length - 1 && ", "}
+      {index < links.length - 1 && ', '}
     </span>
   ));
 }
