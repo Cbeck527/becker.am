@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image, { type StaticImageData } from 'next/image';
 import Link from 'next/link';
 import Window from '@/components/window';
@@ -7,6 +8,11 @@ import dishwasherMeetupImage from './img/dishwasher_alexa_meetup.png';
 import historyOfTheInternetImage from './img/history_of_the_internet.png';
 import isMyTrainFuckedImage from './img/is_my_train_fucked.png';
 import theTerminalAndYouImage from './img/theterminalandyou.png';
+
+export const metadata: Metadata = {
+  title: 'Talks - Chris Becker',
+  description: 'Occasionally people ask me to talk in front of them with visuals...',
+};
 
 type TalkLink = {
   text: string;

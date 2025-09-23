@@ -1,8 +1,14 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Window from '@/components/window';
 
 import imtfImage from './img/ismytrainfucked.png';
 import rabbitsayImg from './img/rabbitsay.png';
+
+export const metadata: Metadata = {
+  title: 'Projects - Chris Becker',
+  description: 'Given enough time and coffee, software appears...',
+};
 
 const projects = [
   {

@@ -1,8 +1,14 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Cmd from '@/components/cmd';
 import Socials from '@/components/socials';
 import Window from '@/components/window';
 import ProfileImage from './mebw.jpg';
+
+export const metadata: Metadata = {
+  title: 'Chris Becker',
+  description: 'Chris Becker',
+};
 
 export default function Home() {
   return (
