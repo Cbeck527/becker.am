@@ -86,12 +86,14 @@ function renderLinks(links: TalkLink[]) {
 
 export default function Talks() {
   return (
-    <div className="flex flex-wrap gap-1 md:gap-3">
-      <Window title="desc.exe">
-        <h3>Talks, musings, blah blahs</h3>
-        <p>Occasionally people ask me to talk in front of them with visuals.</p>
-      </Window>
-      <div className="md:w-3/4">
+    <div className="flex flex-col gap-2 pt-2">
+      <div>
+        <Window title="desc.exe">
+          <h3>Talks, musings, blah blahs</h3>
+          <p>Occasionally people ask me to talk in front of them with visuals.</p>
+        </Window>
+      </div>
+      <div>
         <Window title="Talks.exe">
           <table>
             <thead>

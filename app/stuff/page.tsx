@@ -45,12 +45,14 @@ const projects = [
 
 export default function Projects() {
   return (
-    <div className="flex flex-wrap gap-1 md:gap-3">
-      <Window title="desc.exe">
-        <h3>Projects, stuff, etc.</h3>
-        <p>Given enough time and coffee, software appears.</p>
-      </Window>
-      <div className="md:w-3/4">
+    <div className="flex flex-col gap-2 pt-2">
+      <div>
+        <Window title="desc.exe">
+          <h3>Projects, stuff, etc.</h3>
+          <p>Given enough time and coffee, software appears.</p>
+        </Window>
+      </div>
+      <div>
         <Window title="Projects.exe">
           <table>
             <thead>

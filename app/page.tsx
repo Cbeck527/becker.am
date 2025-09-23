@@ -6,7 +6,7 @@ import ProfileImage from './mebw.jpg';
 
 export default function Home() {
   return (
-    <>
+    <div className="flex flex-col gap-2 pt-2">
       <div>
         <Cmd>
           <p>
@@ -23,14 +23,18 @@ export default function Home() {
           <br />📍 PHL
           <br />🔐 70FA 7961 EA5F 66A9
         </Cmd>
+      </div>
+      <div>
         <Socials />
       </div>
-      <Window title="chris_becker.jpeg">
-        <Image
-          src={ProfileImage}
-          alt="A portrait of me, Chris becker, in black-and-white shot on film"
-        />
-      </Window>
-    </>
+      <div>
+        <Window title="chris_becker.jpeg">
+          <Image
+            src={ProfileImage}
+            alt="A portrait of me, Chris becker, in black-and-white shot on film"
+          />
+        </Window>
+      </div>
+    </div>
   );
 }

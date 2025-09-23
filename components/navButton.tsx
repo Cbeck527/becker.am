@@ -9,7 +9,7 @@ interface Props {
 }
 
 export default function NavButton({ text, link = '', disabled = false }: Props) {
-  const buttonContent = <div className="p-2 md:p-1">{text}</div>;
+  const buttonContent = <div className="p-3">{text}</div>;
 
   // For disabled buttons or buttons without links
   if (disabled || !link) {

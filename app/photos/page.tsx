@@ -45,11 +45,13 @@ const images: Photo[] = [
 
 export default function Photos() {
   return (
-    <div className="flex flex-wrap gap-1 md:gap-3 md:w-3/4">
+    <div className="flex flex-col gap-2 pt-2">
       {images.map((image) => (
-        <Window key={image.title} title={image.title}>
-          <Image src={image.src} alt={image.alt} />
-        </Window>
+        <div>
+          <Window key={image.title} title={image.title}>
+            <Image src={image.src} alt={image.alt} />
+          </Window>
+        </div>
       ))}
     </div>
   );

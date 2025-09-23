@@ -54,7 +54,7 @@ export default function Socials({ extraWindowClasses }: Props) {
     <Window
       title="socials.exe"
       extraWindowClasses={extraWindowClasses}
-      extraWindowBodyClasses="flex gap-4 justify-around md:justify-between">
+      extraWindowBodyClasses="flex justify-around">
       {SOCIAL_LINKS.map((social) => (
         <Link key={social.name} href={social.link} target="_blank">
           <Image src={social.src} alt={social.alt} className="min-w-10" />

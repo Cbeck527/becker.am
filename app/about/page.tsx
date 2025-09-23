@@ -169,27 +169,29 @@ export default function About() {
   };
 
   return (
-    <>
-      <Window title="cv.exe" extraWindowClasses="md:min-w-150">
-        <menu role="tablist">
-          {tabs.map((tabName) => (
-            <li key={tabName} role="tab" aria-selected={activeTab === tabName}>
-              <a
-                href="#"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleTabClick(tabName);
-                }}>
-                {tabName}
-              </a>
-            </li>
-          ))}
-        </menu>
-        <div className="window" role="tabpanel">
-          <div className="window-body">{tabContent[activeTab]}</div>
-        </div>
-      </Window>
-      <div className="grid grid-rows-auto content-start w-full gap-1 md:max-w-200 md:gap-6">
+    <div className="flex flex-col gap-2 pt-2">
+      <div>
+        <Window title="cv.exe">
+          <menu role="tablist">
+            {tabs.map((tabName) => (
+              <li key={tabName} role="tab" aria-selected={activeTab === tabName}>
+                <a
+                  href="#"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleTabClick(tabName);
+                  }}>
+                  {tabName}
+                </a>
+              </li>
+            ))}
+          </menu>
+          <div className="window" role="tabpanel">
+            <div className="window-body">{tabContent[activeTab]}</div>
+          </div>
+        </Window>
+      </div>
+      <div>
         <Window title="bio.exe">
           <div className={styles.notepad}>
             <p className="pb-2 text-sm/4">Hey There—</p>
@@ -211,10 +213,12 @@ export default function About() {
             </p>
           </div>
         </Window>
-        <Window title="chris_becker.gif" extraWindowClasses="hidden md:block md:max-w-100">
+      </div>
+      <div>
+        <Window title="chris_becker.gif">
           <Image src={CBWA} alt="1998-style word art that says Chris Becker" />
         </Window>
       </div>
-    </>
+    </div>
   );
 }
