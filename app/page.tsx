@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <div className="flex flex-col gap-2 pt-2">
-      <div>
+    <div className="flex flex-col gap-2 pt-2 justify-center sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
+      <div className="basis-full md:basis-auto">
         <Cmd>
           <p>
             Microsoft(R) Windows 98
@@ -30,16 +30,18 @@ export default function Home() {
           <br />🔐 70FA 7961 EA5F 66A9
         </Cmd>
       </div>
-      <div>
+      <div className="md:pt-17 md:pl-3">
         <Socials />
       </div>
-      <div>
-        <Window title="chris_becker.jpeg">
-          <Image
-            src={ProfileImage}
-            alt="A portrait of me, Chris becker, in black-and-white shot on film"
-          />
-        </Window>
+      <div className="sm:basis-full">
+        <div className="sm:max-w-md md:pt-7 md:pl-8">
+          <Window title="chris_becker.jpeg">
+            <Image
+              src={ProfileImage}
+              alt="A portrait of me, Chris becker, in black-and-white shot on film"
+            />
+          </Window>
+        </div>
       </div>
     </div>
   );

@@ -6,7 +6,7 @@ import './globals.css';
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="p-2">
+      <body className="p-2 sm:p-4">
         <Nav />
         <main>{children}</main>
       </body>

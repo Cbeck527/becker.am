@@ -11,15 +11,6 @@ interface Props {
 export default function NavButton({ text, link = '', disabled = false }: Props) {
   const buttonContent = <div className="p-3">{text}</div>;
 
-  // For disabled buttons or buttons without links
-  if (disabled || !link) {
-    return (
-      <button type="button" disabled={disabled}>
-        {buttonContent}
-      </button>
-    );
-  }
-
   // For external links (mailto, http, https)
   if (link.startsWith('mailto:') || link.startsWith('http')) {
     return (
@@ -33,10 +24,11 @@ export default function NavButton({ text, link = '', disabled = false }: Props) 
     );
   }
 
-  // For internal navigation
   return (
-    <Link href={link} passHref legacyBehavior>
-      <button type="button">{buttonContent}</button>
+    <Link href={link}>
+      <button type="button" disabled={disabled}>
+        {buttonContent}
+      </button>
     </Link>
   );
 }
