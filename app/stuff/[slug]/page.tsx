@@ -41,11 +41,13 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
   return (
     <div className="flex flex-wrap gap-2 pt-2">
       <Window
+        icon="png"
         title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.jpeg`}
         extraWindowClasses="sm:max-w-xl">
         <Image src={project.src} alt={project.alt} />
       </Window>
       <Window
+        icon="notepad"
         title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.txt - Notepad`}
         extraWindowClasses="sm:max-w-xl">
         <div className={styles.notepad}>

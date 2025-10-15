@@ -28,6 +28,7 @@ export default function Cmd({ title = defaultTitle, children, extraWindowClasses
   return (
     <Window
       title={title}
+      icon="msDOS"
       extraWindowClasses={extraWindowClasses}
       extraWindowBodyClasses={extraWindowBodyClasses}>
       {children}

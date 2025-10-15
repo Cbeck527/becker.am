@@ -73,6 +73,7 @@ export default function Photos() {
           return (
             <div key={image.title}>
               <Window
+                icon="jpeg"
                 title={image.title}
                 buttons={buttons}
                 extraWindowClasses={

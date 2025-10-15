@@ -43,11 +43,13 @@ export default async function Talk({ params }: { params: Promise<{ slug: string 
   return (
     <div className="flex flex-wrap gap-2 pt-2">
       <Window
+        icon="png"
         title={`${talk.topic.replaceAll(' ', '_').toLocaleLowerCase()}.jpeg`}
         extraWindowClasses="sm:max-w-xl">
         <Image src={talk.src} alt={talk.alt} />
       </Window>
       <Window
+        icon="notepad"
         title={`${talk.topic.replaceAll(' ', '_').toLocaleLowerCase()}.txt - Notepad`}
         extraWindowClasses="sm:max-w-xl">
         <div className={styles.notepad}>

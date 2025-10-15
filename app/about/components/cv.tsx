@@ -166,7 +166,11 @@ export default function CV() {
   };
 
   return (
-    <Window title="cv.exe" extraWindowClasses="w-full" extraWindowBodyClasses="sm:min-w-100">
+    <Window
+      icon="userCard"
+      title="cv.exe"
+      extraWindowClasses="w-full"
+      extraWindowBodyClasses="sm:min-w-100">
       <menu role="tablist">
         {tabs.map((tabName) => (
           <li key={tabName} role="tab" aria-selected={activeTab === tabName}>

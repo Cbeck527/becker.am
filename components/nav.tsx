@@ -10,7 +10,7 @@ export default function Nav({ title = 'navigation.exe' }: Props) {
   const buttons: WindowButton[] = [{ type: 'close', disabled: true }];
   return (
     <nav>
-      <Window title={title} buttons={buttons}>
+      <Window icon="desktop" title={title} buttons={buttons}>
         <div className="flex flex-wrap justify-center gap-1">
           <NavButton text="Home" link="/" />
           <NavButton text="About Me" link="/about" />

@@ -16,7 +16,7 @@ export default function About() {
       <CV />
       <div className="flex flex-col gap-2 sm:gap-4">
         <div className="sm:max-w-lg">
-          <Window title="bio.txt - Notepad">
+          <Window icon="notepad" title="bio.txt - Notepad">
             <div className={styles.notepad}>
               <p className="pb-2 text-sm/4">Hey There—</p>
               <p className="pb-2 text-sm/4">
@@ -39,7 +39,7 @@ export default function About() {
           </Window>
         </div>
         <div className="sm:max-w-md">
-          <Window title="chris_becker.gif">
+          <Window icon="gif" title="chris_becker.gif">
             <Image src={CBWA} alt="1998-style word art that says Chris Becker" />
           </Window>
         </div>

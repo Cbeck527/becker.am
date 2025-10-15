@@ -35,7 +35,7 @@ export default function Home() {
       </div>
       <div className="sm:basis-full">
         <div className="sm:max-w-md md:pt-7 md:pl-8">
-          <Window title="chris_becker.jpeg">
+          <Window icon="jpeg" title="chris_becker.jpeg">
             <Image
               src={ProfileImage}
               alt="A portrait of me, Chris becker, in black-and-white shot on film"

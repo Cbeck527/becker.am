@@ -25,6 +25,7 @@ export default function Projects() {
         {projects.map((project) => (
           <div key={project.title}>
             <Window
+              icon="package"
               title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.exe`}
               extraWindowClasses="sm:max-w-xl">
               <div className="flex flex-col gap-2 pt-2">

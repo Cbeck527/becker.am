@@ -1,9 +1,12 @@
+import Image from 'next/image';
+import { type WindowIconName, windowIcons } from '@/components/window-icons';
 import WindowButtonComponent, { type WindowButton } from '@/components/windowButton';
 
 interface Props {
   title: string;
   children: React.ReactNode;
   buttons?: WindowButton[];
+  icon?: WindowIconName;
 
   extraWindowClasses?: string;
   extraWindowBodyClasses?: string;
@@ -14,6 +17,7 @@ export default function Window({
   title,
   uppercase = false,
   buttons,
+  icon,
   extraWindowClasses,
   extraWindowBodyClasses,
   children,
@@ -24,6 +28,7 @@ export default function Window({
     { type: 'close', disabled: true },
   ];
   const windowButtons = buttons || defaultButtons;
+  const windowIcon = icon || 'executable';
 
   let windowClasses = 'window w-full md:w-fit h-fit';
   if (extraWindowClasses) {
@@ -36,7 +41,10 @@ export default function Window({
   return (
     <div className={windowClasses}>
       <div className="title-bar">
-        <div className="title-bar-text">{windowTitle}</div>
+        <div className="title-bar-text">
+          <Image src={windowIcons[windowIcon]} alt="" className="inline-block w-4 h-4 mr-1" />
+          {windowTitle}
+        </div>
         <div className="title-bar-controls">
           {windowButtons.map((button, index) => (
             <WindowButtonComponent key={`${button.type}-${index}`} button={button} />

@@ -52,6 +52,7 @@ interface Props {
 export default function Socials({ extraWindowClasses }: Props) {
   return (
     <Window
+      icon="world"
       title="socials.exe"
       extraWindowClasses={extraWindowClasses}
       extraWindowBodyClasses="flex justify-around sm:gap-6">
