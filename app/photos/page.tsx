@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
+import { useState } from 'react';
 import Window from '@/components/window';
 import type { WindowButton } from '@/components/windowButton';
 

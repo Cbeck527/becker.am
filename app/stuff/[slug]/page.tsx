@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Window from '@/components/window';
+import styles from '../../about/styles.module.css';
 import { projects } from '../projects';
 
 export async function generateStaticParams() {
@@ -39,34 +39,19 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
     notFound();
   }
   return (
-    <div className="flex flex-col gap-2 pt-2">
+    <div className="flex flex-wrap gap-2 pt-2">
       <Window
-        title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.exe`}
+        title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.jpeg`}
         extraWindowClasses="sm:max-w-xl">
-        <div className="flex flex-col gap-2 pt-2">
-          <div>
-            <table className="min-w-full">
-              <thead>
-                <tr>
-                  <th>Project Name</th>
-                  <th>URL(s)</th>
-                  <th>Tech</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>{project.title}</td>
-                  <td>{project.url}</td>
-                  <td>{project.tech}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <Link href={`/${project.slug}`}>
-              <Image src={project.src} alt={project.alt} />
-            </Link>
-          </div>
+        <Image src={project.src} alt={project.alt} />
+      </Window>
+      <Window
+        title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.txt - Notepad`}
+        extraWindowClasses="sm:max-w-xl">
+        <div className={styles.notepad}>
+          <p className="pb-2 text-sm/4">💽 {project.title}</p>
+          <p className="pb-2 text-sm/4">🌐 {project.url}</p>
+          <p className="pb-2 text-sm/4">🔧 {project.tech}</p>
         </div>
       </Window>
     </div>
