@@ -7,67 +7,60 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 # Development
 npm run dev          # Start dev server with Turbopack
-npm run build        # Build for production (static export to dist/)
-npm run start        # Start production server
+npm run build        # Build for production
+npm run preview      # Build and preview Cloudflare deployment locally
+npm run deploy       # Build and deploy to Cloudflare (staging)
+npm run type-check   # Generate Wrangler types and run TypeScript type checking
 npm run lint         # Run Biome linter and formatter checks
-npm run tsc          # Run TypeScript type checking
 ```
 
 ## Architecture Overview
 
-This is a **static Next.js site** with a Windows 98 retro theme, configured for static HTML export.
+Next.js 15 application deployed to **Cloudflare Workers** via `@opennextjs/cloudflare`.
 
 ### Key Technologies
 
-- Next.js 15.3.3 with React 19
+- Next.js 15.5.3 with React 19
 - TypeScript with strict mode
 - Tailwind CSS v4 + 98.css (Windows 98 UI library)
-- Static site generation (output: "export")
+- Cloudflare Workers deployment
+- Wrangler for Cloudflare tooling
 
 ### Project Structure
 
-- **Pages Router**: Using `src/pages/` (not App Router)
-- **Components**: Reusable UI in `src/components/`
+- **App Router**: Using `app/` directory
+- **Components**: Reusable UI in `components/`
 - **Styling**: CSS Modules + Tailwind + 98.css
-- **Fonts**: Custom retro fonts in `src/styles/fonts/`
-- **Build Output**: `dist/` directory (not `.next/`)
+- **Fonts**: MSW98UI font in `public/fonts/`, DOS font local to `components/cmd/`
+- **Path Alias**: `@/*` maps to `./*` (project root)
 
 ### Component Architecture
 
-- `Layout` component wraps all pages with Windows 98 window styling
-- `Window` component creates draggable Windows 98-style windows
-- `Nav` and `NavButton` handle navigation with retro styling
-- `Cmd` component simulates a command prompt interface
+- `Nav` component wraps navigation in Windows 98 window styling
+- `Window` component creates Windows 98-style windows with title bars and customizable buttons
+- `Cmd` component simulates MS-DOS Prompt using custom DOS VGA font
+- `Socials` component displays social media links
+- Components use composition pattern: `Cmd` wraps `Window`, `Nav` uses `Window` and `NavButton`
+
+### Design System
+
+- **Theme**: Windows 98/retro computing aesthetic
+- **Background**: Teal (#008080)
+- **Typography**: MSW98UI font for UI elements, DOS VGA font for command prompt
+- **98.css**: Provides authentic Windows 98 UI elements (buttons, windows, title bars)
+- **Disabled buttons**: Custom SVG backgrounds for disabled close/minimize buttons
 
 ### Important Configuration
 
-- **Static Export**: `output: "export"` in next.config.ts
-- **Images**: Unoptimized for static compatibility
-- **Path Alias**: `@/*` maps to `./src/*`
-- **Trailing Slashes**: Enabled for static hosting
-
-### Design Constraints
-
-- Maintain Windows 98/retro computing aesthetic
-- Use teal background (#008080) as base
-- Leverage 98.css classes for authentic UI elements
-- Use module CSS for component-specific styles
-
-### Component Patterns
-
-- TypeScript interfaces for all component props
-- Default props using destructuring patterns
-- CSS Modules for component-specific styles (e.g., `styles.module.css`)
-- Composition pattern: components wrap other components for consistent theming
+- **Trailing Slashes**: Enabled (`trailingSlash: true`)
+- **React Strict Mode**: Enabled
+- **Cloudflare**: Uses `open-next.config.ts` for deployment configuration
+- **Biome**: Single quotes, 101 character line width, semicolons required
 
 ### Code Quality
 
 - **Linting/Formatting**: Biome handles both (configured in biome.json)
-- **Type Checking**: Run `npm run tsc` to verify TypeScript types
-- **Quote Style**: Double quotes enforced by Biome
-
-### Notes
-
-- No testing framework is currently configured
-- Personal portfolio site for becker.am
-- Static images organized in `src/images/` by category (photography, projects, socials, talks)
+- **Quote Style**: Single quotes enforced by Biome
+- **Type Checking**: Run `npm run type-check` to generate Wrangler types and verify TypeScript
+- **Line Width**: 101 characters
+- **No testing framework configured**

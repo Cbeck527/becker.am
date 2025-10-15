@@ -22,7 +22,8 @@ export default function Home() {
           </p>
           <br />
           C:\WINDOWS\SYSTEM32&gt; CHRIS_BECKER.EXE
-          <br />🖥 Infrastructure @ Ro
+          <br />
+          👷 Infrastructure @ Ro
           <br />📸 Photographer
           <br />🐶 Dog dad
           <br />🔧 Tinkerer
