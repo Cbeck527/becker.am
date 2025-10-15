@@ -3,8 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Window from '@/components/window';
-import { talks } from '../talks';
 import styles from '../../about/styles.module.css';
+import { talks } from '../talks';
 
 export async function generateStaticParams() {
   return talks.map((talk) => ({
@@ -55,8 +55,8 @@ export default async function Talk({ params }: { params: Promise<{ slug: string 
           <p className="pb-2 text-sm/4">📍 {talk.location}</p>
           <p className="pb-1 text-sm/4">🌐 Links:</p>
           <ul className="text-sm/4 pl-6 list-disc inside">
-            {talk.links.map((link, index) => (
-              <li key={index}>
+            {talk.links.map((link) => (
+              <li key={link.href}>
                 <Link href={link.href} target="_blank" rel="noopener noreferrer">
                   {link.text}
                 </Link>

@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import imtfImage from './img/ismytrainfucked-web.png';
 import imtfImageiOS from './img/ismytrainfucked-ios.png';
+import imtfImage from './img/ismytrainfucked-web.png';
 import rabbitsayImg from './img/rabbitsay.png';
 import rctbotImg from './img/rctbot.png';
 
