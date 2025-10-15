@@ -1,6 +1,9 @@
-import type { Metadata } from 'next';
+'use client';
+
+import { useState } from 'react';
 import Image, { type StaticImageData } from 'next/image';
 import Window from '@/components/window';
+import type { WindowButton } from '@/components/windowButton';
 
 import img1 from './img/31710024.jpg';
 import img2 from './img/42740014.jpg';
@@ -8,11 +11,6 @@ import img3 from './img/MG_5236.jpg';
 import img4 from './img/MG_6238.jpg';
 import img5 from './img/MG_6372-1.jpg';
 import img6 from './img/MG_6712.jpg';
-
-export const metadata: Metadata = {
-  title: 'Photos - Chris Becker',
-  description: 'A small selection of my favorite photos...',
-};
 
 type Photo = {
   src: StaticImageData;
@@ -50,15 +48,48 @@ const images: Photo[] = [
 ];
 
 export default function Photos() {
+  const [maximizedIndex, setMaximizedIndex] = useState<number | null>(null);
+
   return (
-    <div className="flex flex-col gap-2 pt-2">
-      {images.map((image) => (
-        <div key={image.title}>
-          <Window title={image.title}>
-            <Image src={image.src} alt={image.alt} />
-          </Window>
-        </div>
-      ))}
-    </div>
+    <>
+      {maximizedIndex !== null && (
+        <div className="fixed inset-0 bg-black/50 z-40" onClick={() => setMaximizedIndex(null)} />
+      )}
+      <div className="flex flex-wrap gap-2 pt-2 items-center">
+        {images.map((image, index) => {
+          const isMaximized = maximizedIndex === index;
+          const toggleMaximize = () => setMaximizedIndex(isMaximized ? null : index);
+
+          const buttons: WindowButton[] = [
+            { type: 'minimize', disabled: true },
+            {
+              type: isMaximized ? 'restore' : 'maximize',
+              disabled: false,
+              onClick: toggleMaximize,
+            },
+            { type: 'close', disabled: true },
+          ];
+
+          return (
+            <div key={image.title}>
+              <Window
+                title={image.title}
+                buttons={buttons}
+                extraWindowClasses={
+                  isMaximized
+                    ? 'fixed top-1/4 left-1/4 -translate-x-1/4 -translate-y-1/4 z-50 w-[95vw] h-[95vh] max-w-none m-0'
+                    : 'sm:max-w-2xl'
+                }>
+                <div
+                  onClick={() => setMaximizedIndex(isMaximized ? null : index)}
+                  className="cursor-pointer">
+                  <Image src={image.src} alt={image.alt} />
+                </div>
+              </Window>
+            </div>
+          );
+        })}
+      </div>
+    </>
   );
 }
