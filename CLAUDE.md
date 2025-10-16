@@ -14,6 +14,23 @@ npm run type-check   # Generate Wrangler types and run TypeScript type checking
 npm run lint         # Run Biome linter and formatter checks
 ```
 
+## Environments & Deployment
+
+### URLs
+
+- **Development**: http://localhost:3000
+- **Staging**: https://staging.becker.am
+- **Production**: https://becker.am (www.* redirects to apex)
+
+### Guidelines
+
+- Use Chrome MCP to view the website interactively in all environments
+- Before interacting with local development:
+  - Check if the dev server is running
+  - If not started, PAUSE and ask user to start it
+- **Ask before deploying to staging**
+- **NEVER deploy to production**
+
 ## Architecture Overview
 
 Next.js 15 application deployed to **Cloudflare Workers** via `@opennextjs/cloudflare`.
