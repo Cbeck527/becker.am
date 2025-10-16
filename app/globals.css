@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "98.css/dist/98.css";
 
 @font-face {
   font-family: "MSW98UI";

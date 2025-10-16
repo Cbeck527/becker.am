@@ -1,6 +1,5 @@
 import Nav from '@/components/nav';
 
-import '98.css';
 import './globals.css';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
