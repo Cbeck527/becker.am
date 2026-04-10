@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 101,
+  "singleQuote": true,
+  "semi": true,
+  "bracketSameLine": true,
+  "ignorePatterns": [
+    "**/.next/**",
+    "**/node_modules/**",
+    "**/dist/**",
+    "**/build/**",
+    "**/.open-next/**",
+    "**/.wrangler/**",
+    "worker-configuration.d.ts"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    ".next/**",
+    "node_modules/**",
+    "dist/**",
+    "build/**",
+    ".open-next/**",
+    ".wrangler/**",
+    "worker-configuration.d.ts"
+  ]
+}
