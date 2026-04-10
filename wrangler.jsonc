@@ -5,23 +5,23 @@
   "compatibility_flags": ["nodejs_compat"],
   "assets": {
     "directory": ".open-next/assets",
-    "binding": "ASSETS"
+    "binding": "ASSETS",
   },
   "env": {
     "staging": {
       "name": "staging--becker-am",
       "route": {
         "pattern": "staging.becker.am",
-        "custom_domain": true
+        "custom_domain": true,
       },
-      "upload_source_maps": true
+      "upload_source_maps": true,
     },
     "production": {
       "name": "production--becker-am",
       "route": {
         "pattern": "becker.am",
-        "custom_domain": true
-      }
-    }
-  }
+        "custom_domain": true,
+      },
+    },
+  },
 }
