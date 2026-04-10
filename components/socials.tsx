@@ -1,5 +1,4 @@
 import Image from 'next/image';
-import Link from 'next/link';
 import Window from '@/components/window';
 
 import bluesky from './social-icons/bluesky.svg';
@@ -57,9 +56,14 @@ export default function Socials({ extraWindowClasses }: Props) {
       extraWindowClasses={extraWindowClasses}
       extraWindowBodyClasses="flex justify-around sm:gap-6">
       {SOCIAL_LINKS.map((social) => (
-        <Link key={social.name} href={social.link} target="_blank">
+        <a
+          key={social.name}
+          href={social.link}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={social.alt}>
           <Image src={social.src} alt={social.alt} className="min-w-10" />
-        </Link>
+        </a>
       ))}
     </Window>
   );

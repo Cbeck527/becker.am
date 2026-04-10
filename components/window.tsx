@@ -46,8 +46,8 @@ export default function Window({
           {windowTitle}
         </div>
         <div className="title-bar-controls">
-          {windowButtons.map((button, index) => (
-            <WindowButtonComponent key={`${button.type}-${index}`} button={button} />
+          {windowButtons.map((button) => (
+            <WindowButtonComponent key={button.type} button={button} />
           ))}
         </div>
       </div>

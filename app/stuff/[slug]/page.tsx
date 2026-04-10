@@ -42,17 +42,22 @@ export default async function Project({ params }: { params: Promise<{ slug: stri
     <div className="flex flex-wrap gap-2 pt-2">
       <Window
         icon="png"
-        title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.jpeg`}
+        title={`${project.title.replaceAll(' ', '_').toLowerCase()}.jpeg`}
         extraWindowClasses="sm:max-w-xl">
         <Image src={project.src} alt={project.alt} />
       </Window>
       <Window
         icon="notepad"
-        title={`${project.title.replaceAll(' ', '_').toLocaleLowerCase()}.txt - Notepad`}
+        title={`${project.title.replaceAll(' ', '_').toLowerCase()}.txt - Notepad`}
         extraWindowClasses="sm:max-w-xl">
         <div className={styles.notepad}>
           <p className="pb-2 text-sm/4">💽 {project.title}</p>
-          <p className="pb-2 text-sm/4">🌐 {project.url}</p>
+          <p className="pb-2 text-sm/4">
+            🌐{' '}
+            <a href={project.url.href} target="_blank" rel="noopener noreferrer">
+              {project.url.label}
+            </a>
+          </p>
           <p className="pb-2 text-sm/4">🔧 {project.tech}</p>
         </div>
       </Window>

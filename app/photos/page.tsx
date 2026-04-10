@@ -1,16 +1,16 @@
 'use client';
 
 import Image, { type StaticImageData } from 'next/image';
-import { useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Window from '@/components/window';
 import type { WindowButton } from '@/components/windowButton';
-
 import img1 from './img/31710024.jpg';
 import img2 from './img/42740014.jpg';
 import img3 from './img/MG_5236.jpg';
 import img4 from './img/MG_6238.jpg';
 import img5 from './img/MG_6372-1.jpg';
 import img6 from './img/MG_6712.jpg';
+import styles from './styles.module.css';
 
 type Photo = {
   src: StaticImageData;
@@ -49,23 +49,55 @@ const images: Photo[] = [
 
 export default function Photos() {
   const [maximizedIndex, setMaximizedIndex] = useState<number | null>(null);
+  const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const dialogRef = useRef<HTMLDivElement | null>(null);
+  const activeImage = maximizedIndex === null ? null : images[maximizedIndex];
+
+  const closeViewer = useCallback(() => {
+    setMaximizedIndex((currentIndex) => {
+      if (currentIndex === null) {
+        return currentIndex;
+      }
+
+      requestAnimationFrame(() => {
+        triggerRefs.current[currentIndex]?.focus();
+      });
+
+      return null;
+    });
+  }, []);
+
+  useEffect(() => {
+    if (maximizedIndex === null) {
+      return;
+    }
+
+    dialogRef.current?.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeViewer();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [closeViewer, maximizedIndex]);
 
   return (
     <>
-      {maximizedIndex !== null && (
-        <div className="fixed inset-0 bg-black/50 z-40" onClick={() => setMaximizedIndex(null)} />
-      )}
       <div className="flex flex-wrap gap-2 pt-2 items-center">
         {images.map((image, index) => {
-          const isMaximized = maximizedIndex === index;
-          const toggleMaximize = () => setMaximizedIndex(isMaximized ? null : index);
+          const openViewer = () => setMaximizedIndex(index);
 
           const buttons: WindowButton[] = [
             { type: 'minimize', disabled: true },
             {
-              type: isMaximized ? 'restore' : 'maximize',
-              disabled: false,
-              onClick: toggleMaximize,
+              type: 'maximize',
+              onClick: openViewer,
             },
             { type: 'close', disabled: true },
           ];
@@ -76,21 +108,54 @@ export default function Photos() {
                 icon="jpeg"
                 title={image.title}
                 buttons={buttons}
-                extraWindowClasses={
-                  isMaximized
-                    ? 'fixed top-1/4 left-1/4 -translate-x-1/4 -translate-y-1/4 z-50 w-[95vw] h-[95vh] max-w-none m-0'
-                    : 'sm:max-w-2xl'
-                }>
-                <div
-                  onClick={() => setMaximizedIndex(isMaximized ? null : index)}
-                  className="cursor-pointer">
+                extraWindowClasses="sm:max-w-2xl">
+                <button
+                  ref={(element) => {
+                    triggerRefs.current[index] = element;
+                  }}
+                  type="button"
+                  className={styles.imageButton}
+                  aria-label={`Open ${image.title}`}
+                  onClick={openViewer}>
                   <Image src={image.src} alt={image.alt} />
-                </div>
+                </button>
               </Window>
             </div>
           );
         })}
       </div>
+      {activeImage && (
+        <div
+          ref={dialogRef}
+          className={styles.dialog}
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeImage.title}
+          tabIndex={-1}>
+          <button
+            type="button"
+            className={styles.backdropButton}
+            aria-label="Close photo viewer"
+            onClick={closeViewer}
+          />
+          <Window
+            icon="jpeg"
+            title={activeImage.title}
+            buttons={[
+              { type: 'minimize', disabled: true },
+              { type: 'restore', onClick: closeViewer },
+              { type: 'close', onClick: closeViewer },
+            ]}
+            extraWindowClasses={styles.dialogWindow}>
+            <Image
+              src={activeImage.src}
+              alt={activeImage.alt}
+              className="h-auto max-h-[80vh] w-full object-contain"
+              priority
+            />
+          </Window>
+        </div>
+      )}
     </>
   );
 }

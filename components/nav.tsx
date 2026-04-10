@@ -12,13 +12,13 @@ export default function Nav({ title = 'navigation.exe' }: Props) {
     <nav>
       <Window icon="desktop" title={title} buttons={buttons}>
         <div className="flex flex-wrap justify-center gap-1">
-          <NavButton text="Home" link="/" />
-          <NavButton text="About Me" link="/about" />
-          <NavButton text="Projects" link="/stuff" />
-          <NavButton text="Talks" link="/blabbing" />
-          <NavButton text="Photography" link="/photos" />
-          <NavButton text="Email Me" link="mailto:chris@becker.am" />
-          <NavButton disabled={true} text="Blog" />
+          <NavButton kind="internal" text="Home" href="/" />
+          <NavButton kind="internal" text="About Me" href="/about" />
+          <NavButton kind="internal" text="Projects" href="/stuff" />
+          <NavButton kind="internal" text="Talks" href="/blabbing" />
+          <NavButton kind="internal" text="Photography" href="/photos" />
+          <NavButton kind="external" text="Email Me" href="mailto:chris@becker.am" />
+          <NavButton kind="disabled" text="Blog" />
         </div>
       </Window>
     </nav>

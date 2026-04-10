@@ -1,34 +1,47 @@
-'use client';
-
 import Link from 'next/link';
+import styles from './navButton.module.css';
 
-interface Props {
+type InternalNavButtonProps = {
+  kind: 'internal';
   text: string;
-  link?: string;
-  disabled?: boolean;
-}
+  href: string;
+};
 
-export default function NavButton({ text, link = '', disabled = false }: Props) {
-  const buttonContent = <div className="p-3">{text}</div>;
+type ExternalNavButtonProps = {
+  kind: 'external';
+  text: string;
+  href: string;
+};
 
-  // For external links (mailto, http, https)
-  if (link.startsWith('mailto:') || link.startsWith('http')) {
+type DisabledNavButtonProps = {
+  kind: 'disabled';
+  text: string;
+};
+
+type NavButtonProps = InternalNavButtonProps | ExternalNavButtonProps | DisabledNavButtonProps;
+
+export default function NavButton(props: NavButtonProps) {
+  const label = <span className={styles.label}>{props.text}</span>;
+
+  if (props.kind === 'disabled') {
     return (
-      <button
-        type="button"
-        onClick={() => {
-          window.location.href = link;
-        }}>
-        {buttonContent}
+      <button type="button" className={styles.button} disabled>
+        {label}
       </button>
     );
   }
 
+  if (props.kind === 'external') {
+    return (
+      <a className={styles.button} href={props.href}>
+        {label}
+      </a>
+    );
+  }
+
   return (
-    <Link href={link}>
-      <button type="button" disabled={disabled}>
-        {buttonContent}
-      </button>
+    <Link className={styles.button} href={props.href}>
+      {label}
     </Link>
   );
 }

@@ -26,7 +26,7 @@ export default function Talks() {
           <div key={talk.slug}>
             <Window
               icon="wm"
-              title={`${talk.topic.replaceAll(' ', '_').toLocaleLowerCase()}.exe`}
+              title={`${talk.topic.replaceAll(' ', '_').toLowerCase()}.exe`}
               extraWindowClasses="sm:max-w-xl">
               <div className="flex flex-col gap-2 pt-2">
                 <div>

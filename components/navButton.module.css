@@ -1,0 +1,50 @@
+.button {
+  align-items: center;
+  background: silver;
+  border: none;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #fff,
+    inset -2px -2px grey,
+    inset 2px 2px #dfdfdf;
+  color: #222;
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  min-height: 23px;
+  min-width: 75px;
+  padding: 0;
+  text-decoration: none;
+}
+
+.button:visited {
+  color: #222;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button:active:not(:disabled) {
+  box-shadow:
+    inset -1px -1px #fff,
+    inset 1px 1px #0a0a0a,
+    inset -2px -2px #dfdfdf,
+    inset 2px 2px grey;
+}
+
+.button:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+.button:disabled {
+  color: grey;
+  cursor: default;
+  text-shadow: 1px 1px 0 #fff;
+}
+
+.label {
+  padding: 12px;
+}

@@ -1,15 +1,20 @@
-// biome-ignore-all lint/a11y/noNoninteractiveElementToInteractiveRole: required by 98.css
-// biome-ignore-all lint/a11y/useFocusableInteractive:  required by 98.css
-// biome-ignore-all lint/a11y/useValidAnchor:  required by 98.css
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Window from '@/components/window';
+import styles from '../styles.module.css';
 
 type TabName = 'Experience' | 'Skills' | 'Education' | 'Certifications';
 
+const tabs: TabName[] = ['Experience', 'Skills', 'Education', 'Certifications'];
+
+const getTabId = (tabName: TabName) => `${tabName.toLowerCase()}-tab`;
+
+const getPanelId = (tabName: TabName) => `${tabName.toLowerCase()}-panel`;
+
 export default function CV() {
   const [activeTab, setActiveTab] = useState<TabName>('Experience');
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const tabContent: Record<TabName, React.ReactNode> = {
     Experience: (
@@ -49,14 +54,16 @@ export default function CV() {
             </li>
           </ul>
         </li>
-        <li>Warby Parker</li>
-        <ul>
-          <li>
-            Infrastructure Engineer
-            <br />
-            July 2013 - January 2018
-          </li>
-        </ul>
+        <li>
+          Warby Parker
+          <ul>
+            <li>
+              Infrastructure Engineer
+              <br />
+              July 2013 - January 2018
+            </li>
+          </ul>
+        </li>
       </ul>
     ),
     Skills: (
@@ -65,10 +72,12 @@ export default function CV() {
           Platforms
           <ul>
             <li>AWS</li>
-            <li>Kubernetes</li>
-            <ul>
-              <li>EKS</li>
-            </ul>
+            <li>
+              Kubernetes
+              <ul>
+                <li>EKS</li>
+              </ul>
+            </li>
             <li>Docker</li>
             <li>ECS</li>
             <li>
@@ -159,10 +168,33 @@ export default function CV() {
     ),
   };
 
-  const tabs: TabName[] = ['Experience', 'Skills', 'Education', 'Certifications'];
+  const focusTab = (index: number) => {
+    const nextTab = tabs[index];
+    setActiveTab(nextTab);
+    tabRefs.current[index]?.focus();
+  };
 
-  const handleTabClick = (tabName: TabName) => {
-    setActiveTab(tabName);
+  const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, tabIndex: number) => {
+    switch (event.key) {
+      case 'ArrowLeft':
+        event.preventDefault();
+        focusTab((tabIndex - 1 + tabs.length) % tabs.length);
+        break;
+      case 'ArrowRight':
+        event.preventDefault();
+        focusTab((tabIndex + 1) % tabs.length);
+        break;
+      case 'Home':
+        event.preventDefault();
+        focusTab(0);
+        break;
+      case 'End':
+        event.preventDefault();
+        focusTab(tabs.length - 1);
+        break;
+      default:
+        break;
+    }
   };
 
   return (
@@ -171,21 +203,34 @@ export default function CV() {
       title="cv.exe"
       extraWindowClasses="w-full"
       extraWindowBodyClasses="sm:min-w-100">
-      <menu role="tablist">
-        {tabs.map((tabName) => (
-          <li key={tabName} role="tab" aria-selected={activeTab === tabName}>
-            <a
-              href="#"
-              onClick={(e) => {
-                e.preventDefault();
-                handleTabClick(tabName);
-              }}>
+      <div className={styles.tabList} role="tablist" aria-label="Curriculum vitae sections">
+        {tabs.map((tabName, index) => (
+          <div
+            key={tabName}
+            className={`${styles.tabItem} ${activeTab === tabName ? styles.tabItemSelected : ''}`}>
+            <button
+              ref={(element) => {
+                tabRefs.current[index] = element;
+              }}
+              id={getTabId(tabName)}
+              type="button"
+              role="tab"
+              className={`${styles.tabButton} ${activeTab === tabName ? styles.tabButtonActive : ''}`}
+              aria-controls={getPanelId(tabName)}
+              aria-selected={activeTab === tabName}
+              tabIndex={activeTab === tabName ? 0 : -1}
+              onClick={() => setActiveTab(tabName)}
+              onKeyDown={(event) => handleTabKeyDown(event, index)}>
               {tabName}
-            </a>
-          </li>
+            </button>
+          </div>
         ))}
-      </menu>
-      <div className="window" role="tabpanel">
+      </div>
+      <div
+        id={getPanelId(activeTab)}
+        className={`window ${styles.tabPanel}`}
+        role="tabpanel"
+        aria-labelledby={getTabId(activeTab)}>
         <div className="window-body">{tabContent[activeTab]}</div>
       </div>
     </Window>
