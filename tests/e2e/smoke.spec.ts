@@ -1,0 +1,84 @@
+import { expect, test } from '@playwright/test';
+
+test('home nav and external links render safely', async ({ page }) => {
+  await page.goto('/');
+
+  await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'About Me' })).toHaveAttribute('href', '/about/');
+  await expect(page.getByRole('button', { name: 'Blog' })).toBeDisabled();
+
+  const socials = [
+    'https://bsky.app/profile/becker.am',
+    'https://github.com/Cbeck527/',
+    'https://www.linkedin.com/in/christophermbecker/',
+    'https://becker.pizza/@chris',
+  ];
+
+  for (const href of socials) {
+    await expect(page.locator(`a[href="${href}"]`)).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+});
+
+test('cv tabs support keyboard navigation', async ({ page }) => {
+  await page.goto('/about');
+
+  const experienceTab = page.getByRole('tab', { name: 'Experience' });
+  const skillsTab = page.getByRole('tab', { name: 'Skills' });
+  const educationTab = page.getByRole('tab', { name: 'Education' });
+  const certificationsTab = page.getByRole('tab', { name: 'Certifications' });
+
+  await expect(experienceTab).toHaveAttribute('aria-selected', 'true');
+  await experienceTab.focus();
+  await page.keyboard.press('ArrowRight');
+  await expect(skillsTab).toBeFocused();
+  await expect(skillsTab).toHaveAttribute('aria-selected', 'true');
+
+  await page.keyboard.press('End');
+  await expect(certificationsTab).toBeFocused();
+  await expect(certificationsTab).toHaveAttribute('aria-selected', 'true');
+
+  await page.keyboard.press('Home');
+  await expect(experienceTab).toBeFocused();
+  await expect(experienceTab).toHaveAttribute('aria-selected', 'true');
+
+  await educationTab.click();
+  await expect(page.getByRole('tabpanel')).toContainText('Syracuse University');
+});
+
+test('photo viewer opens and closes through image, backdrop, restore, and escape', async ({
+  page,
+}) => {
+  await page.goto('/photos');
+
+  const firstThumbnail = page.getByRole('button', { name: 'Open 31710024.jpg' });
+  await firstThumbnail.click();
+  await expect(page.getByRole('dialog', { name: '31710024.jpg' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'Restore' }).click();
+  await expect(page.getByRole('dialog', { name: '31710024.jpg' })).toBeHidden();
+  await expect(firstThumbnail).toBeFocused();
+
+  await firstThumbnail.click();
+  await page
+    .getByRole('button', { name: 'Close photo viewer' })
+    .click({ position: { x: 10, y: 10 } });
+  await expect(page.getByRole('dialog', { name: '31710024.jpg' })).toBeHidden();
+
+  await firstThumbnail.click();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: '31710024.jpg' })).toBeHidden();
+});
+
+test('project and talk detail pages render outbound links safely', async ({ page }) => {
+  await page.goto('/stuff/rabbitsay');
+  await expect(page.getByRole('link', { name: 'rabbitsay.wtf' })).toHaveAttribute(
+    'rel',
+    'noopener noreferrer',
+  );
+
+  await page.goto('/blabbing/history-of-the-internet');
+  await expect(page.getByRole('link', { name: 'Youtube' })).toHaveAttribute(
+    'rel',
+    'noopener noreferrer',
+  );
+});
