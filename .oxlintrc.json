@@ -6,6 +6,7 @@
     "dist/**",
     "build/**",
     ".open-next/**",
+    ".astro/**",
     ".wrangler/**",
     "worker-configuration.d.ts"
   ]

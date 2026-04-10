@@ -10,10 +10,7 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   webServer: {
-    command: 'pnpm run dev -- --hostname 127.0.0.1 --port 3000',
-    env: {
-      WATCHPACK_POLLING: 'true',
-    },
+    command: 'pnpm run dev --host 127.0.0.1 --port 3000',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
     url: 'http://127.0.0.1:3000',
