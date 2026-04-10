@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import CV from '@/components/cv';
+import Window from '@/components/window';
+import BaseLayout from '../layouts/base.astro';
+import styles from '../styles/notepad.module.css';
+import cbwa from '../assets/about/cbwa.png';
+---
+
+<BaseLayout title="About - Chris Becker" description="A small bit about me...">
+  <div class="flex flex-col gap-2 pt-2 sm:grid sm:grid-cols-[auto_1fr] sm:gap-4">
+    <CV client:load />
+    <div class="flex flex-col gap-2 sm:gap-4">
+      <div class="sm:max-w-lg">
+        <Window icon="notepad" title="bio.txt - Notepad">
+          <div class={styles.notepad}>
+            <p class="pb-2 text-sm/4">Hey There—</p>
+            <p class="pb-2 text-sm/4">
+              I&apos;m currently a Staff Infrastructure Engineer at <a href="https://ro.co">Ro</a>.
+            </p>
+            <p class="pb-2 text-sm/4">
+              After finishing my undergraduate degree at Syracuse University in 2013 I moved to New
+              York City to start my career in technology.
+            </p>
+            <p class="pb-2 text-sm/4">
+              Currently I&apos;m a member of a small team that manages the development infrastructure,
+              cloud instances, and dev tooling at Ro.
+            </p>
+            <p class="text-sm/4">
+              In my personal time, I like to take photos, build silly and profane apps, and give
+              talks at local meetups. I enjoy working on passionate teams and breathing life into
+              wacky ideas. I love to combine technical and creative minds to see what can be built.
+            </p>
+          </div>
+        </Window>
+      </div>
+      <div class="sm:max-w-md">
+        <Window icon="gif" title="chris_becker.gif">
+          <Image src={cbwa} alt="1998-style word art that says Chris Becker" />
+        </Window>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

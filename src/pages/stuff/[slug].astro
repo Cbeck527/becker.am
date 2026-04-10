@@ -1,0 +1,42 @@
+---
+import { Image } from 'astro:assets';
+import Window from '@/components/window';
+import BaseLayout from '../../layouts/base.astro';
+import styles from '../../styles/notepad.module.css';
+import { projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { slug: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={`${project.title} - Chris Becker`} description={project.alt}>
+  <div class="flex flex-wrap gap-2 pt-2">
+    <Window
+      icon="png"
+      title={`${project.title.replaceAll(' ', '_').toLowerCase()}.jpeg`}
+      extraWindowClasses="sm:max-w-xl">
+      <Image src={project.src} alt={project.alt} />
+    </Window>
+    <Window
+      icon="notepad"
+      title={`${project.title.replaceAll(' ', '_').toLowerCase()}.txt - Notepad`}
+      extraWindowClasses="sm:max-w-xl">
+      <div class={styles.notepad}>
+        <p class="pb-2 text-sm/4">💽 {project.title}</p>
+        <p class="pb-2 text-sm/4">
+          🌐{' '}
+          <a href={project.url.href} target="_blank" rel="noopener noreferrer">
+            {project.url.label}
+          </a>
+        </p>
+        <p class="pb-2 text-sm/4">🔧 {project.tech}</p>
+      </div>
+    </Window>
+  </div>
+</BaseLayout>
