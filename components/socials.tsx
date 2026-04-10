@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import type { ImageMetadata } from 'astro';
 import Window from '@/components/window';
 
 import bluesky from './social-icons/bluesky.svg';
@@ -10,7 +10,7 @@ import mastodon from './social-icons/mastodon.svg';
 // import twitter from "../images/socials/twitter.svg";
 
 interface SocialLink {
-  src: string;
+  src: ImageMetadata;
   link: string;
   alt: string;
   name: string;
@@ -62,7 +62,13 @@ export default function Socials({ extraWindowClasses }: Props) {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={social.alt}>
-          <Image src={social.src} alt={social.alt} className="min-w-10" />
+          <img
+            src={social.src.src}
+            width={social.src.width}
+            height={social.src.height}
+            alt={social.alt}
+            className="min-w-10"
+          />
         </a>
       ))}
     </Window>

@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import styles from './navButton.module.css';
 
 type InternalNavButtonProps = {
@@ -40,8 +39,8 @@ export default function NavButton(props: NavButtonProps) {
   }
 
   return (
-    <Link className={styles.button} href={props.href}>
+    <a className={styles.button} href={props.href}>
       {label}
-    </Link>
+    </a>
   );
 }

@@ -20,7 +20,11 @@ test('home nav and external links render safely', async ({ page }) => {
 });
 
 test('cv tabs support keyboard navigation', async ({ page }) => {
-  await page.goto('/about');
+  await page.goto('/about/');
+
+  await page.waitForFunction(
+    () => !document.querySelector('astro-island[component-url*="cv.tsx"]')?.hasAttribute('ssr'),
+  );
 
   const experienceTab = page.getByRole('tab', { name: 'Experience' });
   const skillsTab = page.getByRole('tab', { name: 'Skills' });
@@ -48,7 +52,11 @@ test('cv tabs support keyboard navigation', async ({ page }) => {
 test('photo viewer opens and closes through image, backdrop, restore, and escape', async ({
   page,
 }) => {
-  await page.goto('/photos');
+  await page.goto('/photos/');
+
+  await page.waitForFunction(
+    () => !document.querySelector('astro-island[component-url*="photos.tsx"]')?.hasAttribute('ssr'),
+  );
 
   const firstThumbnail = page.getByRole('button', { name: 'Open 31710024.jpg' });
   await firstThumbnail.click();
@@ -70,13 +78,13 @@ test('photo viewer opens and closes through image, backdrop, restore, and escape
 });
 
 test('project and talk detail pages render outbound links safely', async ({ page }) => {
-  await page.goto('/stuff/rabbitsay');
+  await page.goto('/stuff/rabbitsay/');
   await expect(page.getByRole('link', { name: 'rabbitsay.wtf' })).toHaveAttribute(
     'rel',
     'noopener noreferrer',
   );
 
-  await page.goto('/blabbing/history-of-the-internet');
+  await page.goto('/blabbing/history-of-the-internet/');
   await expect(page.getByRole('link', { name: 'Youtube' })).toHaveAttribute(
     'rel',
     'noopener noreferrer',

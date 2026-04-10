@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { type WindowIconName, windowIcons } from '@/components/window-icons';
 import WindowButtonComponent, { type WindowButton } from '@/components/windowButton';
 
@@ -42,7 +41,12 @@ export default function Window({
     <div className={windowClasses}>
       <div className="title-bar">
         <div className="title-bar-text">
-          <Image src={windowIcons[windowIcon]} alt="" className="inline-block w-4 h-4 mr-1" />
+          <img
+            src={windowIcons[windowIcon].src}
+            alt=""
+            aria-hidden="true"
+            className="inline-block w-4 h-4 mr-1"
+          />
           {windowTitle}
         </div>
         <div className="title-bar-controls">
