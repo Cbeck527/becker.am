@@ -38,7 +38,7 @@ const SOCIAL_LINKS: SocialLink[] = [
   },
   {
     src: mastodon,
-    link: 'https://becker.pizza/@chris',
+    link: 'https://social.lol/@chrisbecker',
     alt: 'Chris Becker on Mastodon',
     name: 'Mastodon',
   },
