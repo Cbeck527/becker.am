@@ -13,8 +13,9 @@ coverage
 playwright-report
 test-results
 
-# Next.js
+# Next.js / Astro
 .next
+.astro
 out
 build
 dist
@@ -23,6 +24,7 @@ dist
 .DS_Store
 *.pem
 .direnv/
+.pi/
 
 # debug
 *.log
