@@ -6,6 +6,9 @@ test('home nav and external links render safely', async ({ page }) => {
   await expect(page.getByRole('link', { name: 'Home' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'About Me' })).toHaveAttribute('href', '/about/');
   await expect(page.getByRole('button', { name: 'Blog' })).toBeDisabled();
+  await expect(
+    page.locator('.window-body').filter({ hasText: 'Microsoft(R) Windows 98' }),
+  ).toHaveCSS('margin', '0px');
 
   const socials = [
     'https://bsky.app/profile/becker.am',
@@ -30,6 +33,16 @@ test('cv tabs support keyboard navigation', async ({ page }) => {
   const skillsTab = page.getByRole('tab', { name: 'Skills' });
   const educationTab = page.getByRole('tab', { name: 'Education' });
   const certificationsTab = page.getByRole('tab', { name: 'Certifications' });
+  const cvWindow = page.locator('.window').filter({
+    has: page.locator('.title-bar-text', { hasText: /^cv\.exe$/ }),
+  });
+
+  const [windowBottom, panelBottom] = await Promise.all([
+    cvWindow.evaluate((element) => element.getBoundingClientRect().bottom),
+    page.getByRole('tabpanel').evaluate((element) => element.getBoundingClientRect().bottom),
+  ]);
+
+  expect(windowBottom - panelBottom).toBeLessThanOrEqual(12);
 
   await expect(experienceTab).toHaveAttribute('aria-selected', 'true');
   await experienceTab.focus();

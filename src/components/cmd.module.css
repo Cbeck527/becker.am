@@ -6,7 +6,7 @@
   font-display: swap;
 }
 
-.cmd {
+:global(.window-body).cmd {
   margin: 0;
   padding: 24px 0 12px 3px;
   font-family: 'PerfectDOS', monospace;

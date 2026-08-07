@@ -38,7 +38,11 @@ export default function CV() {
   };
 
   return (
-    <Window icon="userCard" title="cv.exe" className="w-full" bodyClassName="sm:min-w-100">
+    <Window
+      icon="userCard"
+      title="cv.exe"
+      className="w-full flex flex-col"
+      bodyClassName={`${styles.body} sm:min-w-100`}>
       <div className={styles.tabList} role="tablist" aria-label="Curriculum vitae sections">
         {sections.map((section, index) => {
           const id = section.name.toLowerCase();
@@ -72,7 +76,7 @@ export default function CV() {
         className={`window ${styles.tabPanel}`}
         role="tabpanel"
         aria-labelledby={`${activeId}-tab`}>
-        <div className="window-body">{active.content}</div>
+        <div className={`window-body ${styles.tabBody}`}>{active.content}</div>
       </div>
     </Window>
   );
