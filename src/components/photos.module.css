@@ -1,0 +1,54 @@
+.dialog {
+  align-items: center;
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1rem;
+  position: fixed;
+  z-index: 50;
+}
+
+.backdrop {
+  background: rgb(0 0 0 / 0.5);
+  border: none;
+  box-shadow: none;
+  inset: 0;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+  position: fixed;
+  width: 100%;
+}
+
+.backdrop:active,
+.backdrop:focus-visible {
+  box-shadow: none;
+}
+
+.viewer {
+  margin: 0;
+  max-width: none;
+  position: relative;
+  width: min(95vw, 1100px);
+  z-index: 1;
+}
+
+.thumbnail {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  cursor: zoom-in;
+  display: block;
+  min-height: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.thumbnail:active {
+  box-shadow: none;
+}
+
+.thumbnail:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: 4px;
+}

@@ -11,7 +11,7 @@ test('home nav and external links render safely', async ({ page }) => {
     'https://bsky.app/profile/becker.am',
     'https://github.com/Cbeck527/',
     'https://www.linkedin.com/in/christophermbecker/',
-    'https://becker.pizza/@chris',
+    'https://social.lol/@chrisbecker',
   ];
 
   for (const href of socials) {

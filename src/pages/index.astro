@@ -3,12 +3,13 @@ import { Image } from 'astro:assets';
 import Cmd from '@/components/cmd';
 import Socials from '@/components/socials';
 import Window from '@/components/window';
-import BaseLayout from '../layouts/base.astro';
-import profileImage from '../assets/mebw.jpg';
+import profileImage from '@/assets/mebw.jpg';
+import BaseLayout from '@/layouts/base.astro';
 ---
 
-<BaseLayout title="Chris Becker" description="Chris Becker">
-  <div class="flex flex-col gap-2 pt-2 justify-center sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
+<BaseLayout title="Chris Becker">
+  <div
+    class="flex flex-col gap-2 pt-2 justify-center sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
     <div class="basis-full md:basis-auto">
       <Cmd>
         <p>

@@ -1,40 +1,32 @@
 ---
 import { Image } from 'astro:assets';
 import Window from '@/components/window';
-import BaseLayout from '../../layouts/base.astro';
-import { projects } from '../../data/projects';
+import { projects } from '@/data/projects';
+import { fileStem } from '@/lib/fileStem';
+import BaseLayout from '@/layouts/base.astro';
 ---
 
 <BaseLayout
   title="Projects - Chris Becker"
   description="Given enough time and coffee, software appears...">
   <div class="flex flex-col gap-2 pt-2">
-    <div>
-      <Window title="stuff.exe">
-        <h3>Projects, stuff, etc.</h3>
-        <p>
-          Given enough time and coffee, software appears. Click the image for more information about
-          the project.
-        </p>
-      </Window>
-    </div>
+    <Window title="stuff.exe">
+      <h3>Projects, stuff, etc.</h3>
+      <p>
+        Given enough time and coffee, software appears. Click the image for more information about
+        the project.
+      </p>
+    </Window>
     <div class="flex flex-wrap gap-2 items-center">
       {
         projects.map((project) => (
-          <div>
-            <Window
-              icon="package"
-              title={`${project.title.replaceAll(' ', '_').toLowerCase()}.exe`}
-              extraWindowClasses="sm:max-w-xl">
-              <div class="flex flex-col gap-2 pt-2">
-                <div>
-                  <a href={`/stuff/${project.slug}/`}>
-                    <Image src={project.src} alt={project.alt} />
-                  </a>
-                </div>
-              </div>
-            </Window>
-          </div>
+          <Window icon="package" title={`${fileStem(project.title)}.exe`} className="sm:max-w-xl">
+            <div class="pt-2">
+              <a href={`/stuff/${project.slug}/`}>
+                <Image src={project.image} alt={project.alt} />
+              </a>
+            </div>
+          </Window>
         ))
       }
     </div>

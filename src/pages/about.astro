@@ -2,9 +2,9 @@
 import { Image } from 'astro:assets';
 import CV from '@/components/cv';
 import Window from '@/components/window';
-import BaseLayout from '../layouts/base.astro';
-import styles from '../styles/notepad.module.css';
-import cbwa from '../assets/about/cbwa.png';
+import cbwa from '@/assets/about/cbwa.png';
+import BaseLayout from '@/layouts/base.astro';
+import styles from '@/styles/notepad.module.css';
 ---
 
 <BaseLayout title="About - Chris Becker" description="A small bit about me...">
@@ -23,8 +23,8 @@ import cbwa from '../assets/about/cbwa.png';
               York City to start my career in technology.
             </p>
             <p class="pb-2 text-sm/4">
-              Currently I&apos;m a member of a small team that manages the development infrastructure,
-              cloud instances, and dev tooling at Ro.
+              Currently I&apos;m a member of a small team that manages the development
+              infrastructure, cloud instances, and dev tooling at Ro.
             </p>
             <p class="text-sm/4">
               In my personal time, I like to take photos, build silly and profane apps, and give

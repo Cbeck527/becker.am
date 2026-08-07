@@ -1,40 +1,32 @@
 ---
 import { Image } from 'astro:assets';
 import Window from '@/components/window';
-import BaseLayout from '../../layouts/base.astro';
-import { talks } from '../../data/talks';
+import { talks } from '@/data/talks';
+import { fileStem } from '@/lib/fileStem';
+import BaseLayout from '@/layouts/base.astro';
 ---
 
 <BaseLayout
   title="Talks - Chris Becker"
   description="Occasionally people ask me to talk in front of them with visuals...">
   <div class="flex flex-col gap-2 pt-2">
-    <div>
-      <Window title="desc.exe">
-        <h3>Talks, musings, blah blahs</h3>
-        <p>
-          Occasionally people ask me to talk in front of them with visuals. Click the image for more
-          information about the talk.
-        </p>
-      </Window>
-    </div>
+    <Window title="desc.exe">
+      <h3>Talks, musings, blah blahs</h3>
+      <p>
+        Occasionally people ask me to talk in front of them with visuals. Click the image for more
+        information about the talk.
+      </p>
+    </Window>
     <div class="flex flex-wrap gap-2 items-center">
       {
         talks.map((talk) => (
-          <div>
-            <Window
-              icon="wm"
-              title={`${talk.topic.replaceAll(' ', '_').toLowerCase()}.exe`}
-              extraWindowClasses="sm:max-w-xl">
-              <div class="flex flex-col gap-2 pt-2">
-                <div>
-                  <a href={`/blabbing/${talk.slug}/`}>
-                    <Image src={talk.src} alt={talk.alt} />
-                  </a>
-                </div>
-              </div>
-            </Window>
-          </div>
+          <Window icon="wm" title={`${fileStem(talk.topic)}.exe`} className="sm:max-w-xl">
+            <div class="pt-2">
+              <a href={`/blabbing/${talk.slug}/`}>
+                <Image src={talk.image} alt={talk.alt} />
+              </a>
+            </div>
+          </Window>
         ))
       }
     </div>

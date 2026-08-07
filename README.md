@@ -1,48 +1,38 @@
 # becker.am
 
-Personal site built with Astro, React islands, Tailwind CSS v4, and 98.css.
+Personal site built with Astro, React islands, Tailwind CSS, and 98.css. Cloudflare serves the
+generated site as static assets.
 
-## Runtime requirements
+## Development
 
-- Node.js `22.12.0` (see `.nvmrc`)
-- pnpm `10.x`
-
-## Local development
-
-Install dependencies:
+The Nix shell provides Node.js and pnpm:
 
 ```bash
+nix develop
 pnpm install
-```
-
-Start dev server:
-
-```bash
 pnpm run dev
 ```
 
-## Scripts
+With direnv installed, `direnv allow` enters the same shell automatically.
 
-- `pnpm run dev` — start Astro dev server
-- `pnpm run build` — create static build in `dist/`
-- `pnpm run preview` — build and run local Wrangler preview
-- `pnpm run type-check` — `astro sync && astro check && tsc --noEmit`
-- `pnpm run lint` — run oxlint
-- `pnpm run format:check` — run oxfmt check
-- `pnpm run test:e2e` — run Playwright smoke tests
+## Checks
+
+```bash
+pnpm run format:check
+pnpm run lint
+pnpm run type-check
+pnpm run build
+pnpm run test:e2e
+```
 
 ## Deployment
 
-This project deploys static output (`dist/`) to Cloudflare using Wrangler.
+Wrangler reads the staging and production routes from `wrangler.jsonc`:
 
-- Staging deploy: `pnpm run deploy`
-- Production deploy: `pnpm run deploy:production`
+```bash
+pnpm run deploy
+pnpm run deploy:production
+```
 
-Wrangler environment routes are configured in `wrangler.jsonc`.
-
-## Notes
-
-- URL behavior preserves trailing slashes (`trailingSlash: 'always'`).
-- Interactive features (CV tabs and photo viewer) are React islands.
-- Legacy Next.js assets not used by the Astro app are archived in:
-  - `src/assets/archive/legacy-next/`
+Both commands build `dist/` before deployment. Routes keep trailing slashes, and the CV tabs and
+photo viewer are the only client-side React islands.

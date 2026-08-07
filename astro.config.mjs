@@ -3,10 +3,13 @@ import react from '@astrojs/react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  output: 'static',
   trailingSlash: 'always',
   integrations: [react()],
   vite: {
+    // 98.css uses an old media query that Lightning CSS rejects.
+    build: {
+      cssMinify: 'esbuild',
+    },
     plugins: [tailwindcss()],
   },
 });

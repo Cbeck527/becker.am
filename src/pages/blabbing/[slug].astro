@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Window from '@/components/window';
-import BaseLayout from '../../layouts/base.astro';
-import styles from '../../styles/notepad.module.css';
-import { talks } from '../../data/talks';
+import { talks } from '@/data/talks';
+import { fileStem } from '@/lib/fileStem';
+import BaseLayout from '@/layouts/base.astro';
+import styles from '@/styles/notepad.module.css';
 
 export function getStaticPaths() {
   return talks.map((talk) => ({
@@ -17,16 +18,10 @@ const { talk } = Astro.props;
 
 <BaseLayout title={`${talk.topic} - Chris Becker`} description={talk.alt}>
   <div class="flex flex-wrap gap-2 pt-2">
-    <Window
-      icon="png"
-      title={`${talk.topic.replaceAll(' ', '_').toLowerCase()}.jpeg`}
-      extraWindowClasses="sm:max-w-xl">
-      <Image src={talk.src} alt={talk.alt} />
+    <Window icon="png" title={`${fileStem(talk.topic)}.jpeg`} className="sm:max-w-xl">
+      <Image src={talk.image} alt={talk.alt} />
     </Window>
-    <Window
-      icon="notepad"
-      title={`${talk.topic.replaceAll(' ', '_').toLowerCase()}.txt - Notepad`}
-      extraWindowClasses="sm:max-w-xl">
+    <Window icon="notepad" title={`${fileStem(talk.topic)}.txt - Notepad`} className="sm:max-w-xl">
       <div class={styles.notepad}>
         <p class="pb-2 text-sm/4">📝 {talk.topic}</p>
         <p class="pb-2 text-sm/4">📍 {talk.location}</p>
@@ -36,7 +31,7 @@ const { talk } = Astro.props;
             talk.links.map((link) => (
               <li>
                 <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.text}
+                  {link.label}
                 </a>
               </li>
             ))

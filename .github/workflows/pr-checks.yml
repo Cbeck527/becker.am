@@ -5,26 +5,18 @@ on:
     types: [opened, synchronize, reopened]
 
 jobs:
-  lint:
-    name: lint/typecheck
+  check:
+    name: check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Setup Node.js and pnpm
+        uses: pnpm/setup@v1
         with:
-          version: 10
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22.12.0'
-          cache: 'pnpm'
-
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          runtime: node@24
+          cache: true
 
       - name: Run TypeScript check
         run: pnpm run type-check
@@ -32,5 +24,14 @@ jobs:
       - name: Run oxlint
         run: pnpm run lint
 
-      - name: Run oxfmt check
+      - name: Check formatting
         run: pnpm run format:check
+
+      - name: Build site
+        run: pnpm run build
+
+      - name: Install browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: pnpm run test:e2e

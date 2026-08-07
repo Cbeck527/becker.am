@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
 import Window from '@/components/window';
-import BaseLayout from '../../layouts/base.astro';
-import styles from '../../styles/notepad.module.css';
-import { projects } from '../../data/projects';
+import { projects } from '@/data/projects';
+import { fileStem } from '@/lib/fileStem';
+import BaseLayout from '@/layouts/base.astro';
+import styles from '@/styles/notepad.module.css';
 
 export function getStaticPaths() {
   return projects.map((project) => ({
@@ -17,22 +18,19 @@ const { project } = Astro.props;
 
 <BaseLayout title={`${project.title} - Chris Becker`} description={project.alt}>
   <div class="flex flex-wrap gap-2 pt-2">
-    <Window
-      icon="png"
-      title={`${project.title.replaceAll(' ', '_').toLowerCase()}.jpeg`}
-      extraWindowClasses="sm:max-w-xl">
-      <Image src={project.src} alt={project.alt} />
+    <Window icon="png" title={`${fileStem(project.title)}.jpeg`} className="sm:max-w-xl">
+      <Image src={project.image} alt={project.alt} />
     </Window>
     <Window
       icon="notepad"
-      title={`${project.title.replaceAll(' ', '_').toLowerCase()}.txt - Notepad`}
-      extraWindowClasses="sm:max-w-xl">
+      title={`${fileStem(project.title)}.txt - Notepad`}
+      className="sm:max-w-xl">
       <div class={styles.notepad}>
         <p class="pb-2 text-sm/4">💽 {project.title}</p>
         <p class="pb-2 text-sm/4">
           🌐{' '}
-          <a href={project.url.href} target="_blank" rel="noopener noreferrer">
-            {project.url.label}
+          <a href={project.link.href} target="_blank" rel="noopener noreferrer">
+            {project.link.label}
           </a>
         </p>
         <p class="pb-2 text-sm/4">🔧 {project.tech}</p>
