@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 
 test('home nav and external links render safely', async ({ page }) => {
   await page.goto('/');
@@ -20,6 +20,101 @@ test('home nav and external links render safely', async ({ page }) => {
   for (const href of socials) {
     await expect(page.locator(`a[href="${href}"]`)).toHaveAttribute('rel', 'noopener noreferrer');
   }
+});
+
+test('windows move only by their title bars and remain in view', async ({ page }) => {
+  await page.goto('/');
+
+  const cmdWindow = page.locator('[data-draggable-window]').filter({
+    has: page.locator('.title-bar-text', { hasText: /^MS-DOS Prompt$/ }),
+  });
+  const titleBar = cmdWindow.locator('[data-window-drag-handle]');
+  const body = cmdWindow.locator('.window-body');
+  const start = await box(cmdWindow);
+  const bodyBox = await box(body);
+
+  await dragFrom(page, { x: bodyBox.x + 20, y: bodyBox.y + 20 }, { x: 80, y: 60 });
+
+  const afterBodyDrag = await cmdWindow.boundingBox();
+  expect(afterBodyDrag?.x).toBeCloseTo(start.x, 0);
+  expect(afterBodyDrag?.y).toBeCloseTo(start.y, 0);
+
+  const titleBox = await box(titleBar);
+
+  await dragFrom(
+    page,
+    { x: titleBox.x + 40, y: titleBox.y + titleBox.height / 2 },
+    { x: 80, y: 70 },
+  );
+
+  const afterTitleDrag = await cmdWindow.boundingBox();
+  expect(afterTitleDrag?.x).toBeGreaterThan(start.x + 70);
+  expect(afterTitleDrag?.y).toBeGreaterThan(start.y + 60);
+  await expect(cmdWindow).toHaveClass(/window-front/);
+
+  const movedTitleBox = await box(titleBar);
+  await dragTo(
+    page,
+    { x: movedTitleBox.x + 40, y: movedTitleBox.y + movedTitleBox.height / 2 },
+    { x: 0, y: 0 },
+  );
+
+  const topLeftTitleBox = await box(titleBar);
+  expect(topLeftTitleBox.x).toBeGreaterThanOrEqual(0);
+  expect(topLeftTitleBox.y).toBeGreaterThanOrEqual(0);
+
+  const viewport = page.viewportSize()!;
+
+  await dragTo(
+    page,
+    { x: topLeftTitleBox.x + 40, y: topLeftTitleBox.y + topLeftTitleBox.height / 2 },
+    { x: viewport.width - 1, y: viewport.height - 1 },
+  );
+
+  const bottomRightTitleBox = await box(titleBar);
+  expect(bottomRightTitleBox.x + bottomRightTitleBox.width).toBeLessThanOrEqual(viewport.width);
+  expect(bottomRightTitleBox.y + bottomRightTitleBox.height).toBeLessThanOrEqual(viewport.height);
+
+  await page.reload();
+  const reset = await cmdWindow.boundingBox();
+  expect(reset?.x).toBeCloseTo(start.x, 0);
+  expect(reset?.y).toBeCloseTo(start.y, 0);
+});
+
+test('windows support touch-style pointer dragging', async ({ page }) => {
+  await page.goto('/');
+
+  const navWindow = page.locator('nav [data-draggable-window]');
+  const titleBar = navWindow.locator('[data-window-drag-handle]');
+  const start = await box(navWindow);
+  const titleBox = await box(titleBar);
+
+  await expect(titleBar).toHaveCSS('touch-action', 'none');
+
+  const pointer = {
+    pointerId: 7,
+    pointerType: 'touch',
+    isPrimary: true,
+    button: 0,
+  };
+  const x = titleBox.x + 40;
+  const y = titleBox.y + titleBox.height / 2;
+
+  await titleBar.dispatchEvent('pointerdown', { ...pointer, clientX: x, clientY: y });
+  await page.locator('body').dispatchEvent('pointermove', {
+    ...pointer,
+    clientX: x + 80,
+    clientY: y + 60,
+  });
+  await page.locator('body').dispatchEvent('pointerup', {
+    ...pointer,
+    clientX: x + 80,
+    clientY: y + 60,
+  });
+
+  const moved = await navWindow.boundingBox();
+  expect(moved?.x).toBeGreaterThan(start.x + 70);
+  expect(moved?.y).toBeGreaterThan(start.y + 50);
 });
 
 test('cv tabs support keyboard navigation', async ({ page }) => {
@@ -73,10 +168,27 @@ test('photo viewer opens and closes through image, backdrop, restore, and escape
 
   const firstThumbnail = page.getByRole('button', { name: 'Open 31710024.jpg' });
   await firstThumbnail.click();
-  await expect(page.getByRole('dialog', { name: '31710024.jpg' })).toBeVisible();
+  const dialog = page.getByRole('dialog', { name: '31710024.jpg' });
+  const viewer = dialog.locator('[data-draggable-window]');
+  const viewerTitleBar = viewer.locator('[data-window-drag-handle]');
+
+  await expect(dialog).toBeVisible();
+
+  const viewerStart = await box(viewer);
+  const viewerTitleBox = await box(viewerTitleBar);
+
+  await dragFrom(
+    page,
+    { x: viewerTitleBox.x + 40, y: viewerTitleBox.y + viewerTitleBox.height / 2 },
+    { x: 60, y: 50 },
+  );
+
+  const movedViewer = await viewer.boundingBox();
+  expect(movedViewer?.x).toBeGreaterThan(viewerStart.x + 50);
+  expect(movedViewer?.y).toBeGreaterThan(viewerStart.y + 40);
 
   await page.getByRole('button', { name: 'Restore' }).click();
-  await expect(page.getByRole('dialog', { name: '31710024.jpg' })).toBeHidden();
+  await expect(dialog).toBeHidden();
   await expect(firstThumbnail).toBeFocused();
 
   await firstThumbnail.click();
@@ -103,3 +215,25 @@ test('project and talk detail pages render outbound links safely', async ({ page
     'noopener noreferrer',
   );
 });
+
+async function box(locator: Locator) {
+  const bounds = await locator.boundingBox();
+  expect(bounds).not.toBeNull();
+  return bounds!;
+}
+
+async function dragFrom(page: Page, start: Point, offset: Point) {
+  await dragTo(page, start, { x: start.x + offset.x, y: start.y + offset.y });
+}
+
+async function dragTo(page: Page, start: Point, end: Point) {
+  await page.mouse.move(start.x, start.y);
+  await page.mouse.down();
+  await page.mouse.move(end.x, end.y);
+  await page.mouse.up();
+}
+
+type Point = {
+  x: number;
+  y: number;
+};

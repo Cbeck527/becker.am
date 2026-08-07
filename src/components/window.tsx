@@ -29,8 +29,8 @@ export default function Window({
   const windowBodyClassName = `window-body${bodyClassName ? ` ${bodyClassName}` : ''}`;
 
   return (
-    <div className={windowClassName}>
-      <div className="title-bar">
+    <div className={windowClassName} data-draggable-window>
+      <div className="title-bar" data-window-drag-handle>
         <div className="title-bar-text">
           <img
             src={windowIcons[icon].src}

@@ -25,6 +25,22 @@ body {
   background-color: #008080;
 }
 
+[data-draggable-window] {
+  position: relative;
+}
+
+[data-window-drag-handle] {
+  touch-action: none;
+}
+
+[data-draggable-window].window-front {
+  z-index: 10;
+}
+
+body.window-dragging {
+  user-select: none;
+}
+
 .title-bar-controls button[aria-label='Close']:disabled {
   background-image: url('data:image/svg+xml,%3Csvg width=%229%22 height=%228%22 viewBox=%220 0 9 8%22 fill=%22none%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M1 1H2H3V2H4V3H5H6V2H7V1H8H9V2H8V3H7V4H6V5H7V6H8V7H9V8H8H7V7H6V6H5H4V7H3V8H2H1V7H2V6H3V5H4V4H3V3H2V2H1V1Z%22 fill=%22white%22/%3E%3Cpath fill-rule=%22evenodd%22 clip-rule=%22evenodd%22 d=%22M0 0H1H2V1H3V2H4H5V1H6V0H7H8V1H7V2H6V3H5V4H6V5H7V6H8V7H7H6V6H5V5H4H3V6H2V7H1H0V6H1V5H2V4H3V3H2V2H1V1H0V0Z%22 fill=%22%23808080%22/%3E%3C/svg%3E');
   background-repeat: no-repeat;

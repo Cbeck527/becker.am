@@ -24,5 +24,8 @@ const { title, description = title } = Astro.props;
     <main>
       <slot />
     </main>
+    <script>
+      import '@/scripts/windowDragging';
+    </script>
   </body>
 </html>
