@@ -4,31 +4,35 @@ import Window from '@/components/window';
 import { projects } from '@/data/projects';
 import { fileStem } from '@/lib/fileStem';
 import BaseLayout from '@/layouts/base.astro';
+import desktop from '@/styles/desktop.module.css';
 ---
 
 <BaseLayout
   title="Projects - Chris Becker"
   description="Given enough time and coffee, software appears...">
-  <div class="flex flex-col gap-2 pt-2">
-    <Window title="stuff.exe">
-      <h3>Projects, stuff, etc.</h3>
-      <p>
-        Given enough time and coffee, software appears. Click the image for more information about
-        the project.
-      </p>
-    </Window>
-    <div class="flex flex-wrap gap-2 items-center">
-      {
-        projects.map((project) => (
-          <Window icon="package" title={`${fileStem(project.title)}.exe`} className="sm:max-w-xl">
-            <div class="pt-2">
-              <a href={`/stuff/${project.slug}/`}>
-                <Image src={project.image} alt={project.alt} />
-              </a>
-            </div>
-          </Window>
-        ))
-      }
+  <div class={desktop.desktop}>
+    <div class={desktop.newRow}>
+      <Window title="stuff.exe">
+        <h3>Projects, stuff, etc.</h3>
+        <p>
+          Given enough time and coffee, software appears. Click the image for more information about
+          the project.
+        </p>
+      </Window>
     </div>
+    {
+      projects.map((project, index) => (
+        <Window
+          icon="package"
+          title={`${fileStem(project.title)}.exe`}
+          className={`sm:max-w-xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
+          <div class="pt-2">
+            <a href={`/stuff/${project.slug}/`}>
+              <Image src={project.image} alt={project.alt} />
+            </a>
+          </div>
+        </Window>
+      ))
+    }
   </div>
 </BaseLayout>

@@ -4,31 +4,35 @@ import Window from '@/components/window';
 import { talks } from '@/data/talks';
 import { fileStem } from '@/lib/fileStem';
 import BaseLayout from '@/layouts/base.astro';
+import desktop from '@/styles/desktop.module.css';
 ---
 
 <BaseLayout
   title="Talks - Chris Becker"
   description="Occasionally people ask me to talk in front of them with visuals...">
-  <div class="flex flex-col gap-2 pt-2">
-    <Window title="desc.exe">
-      <h3>Talks, musings, blah blahs</h3>
-      <p>
-        Occasionally people ask me to talk in front of them with visuals. Click the image for more
-        information about the talk.
-      </p>
-    </Window>
-    <div class="flex flex-wrap gap-2 items-center">
-      {
-        talks.map((talk) => (
-          <Window icon="wm" title={`${fileStem(talk.topic)}.exe`} className="sm:max-w-xl">
-            <div class="pt-2">
-              <a href={`/blabbing/${talk.slug}/`}>
-                <Image src={talk.image} alt={talk.alt} />
-              </a>
-            </div>
-          </Window>
-        ))
-      }
+  <div class={desktop.desktop}>
+    <div class={desktop.newRow}>
+      <Window title="desc.exe">
+        <h3>Talks, musings, blah blahs</h3>
+        <p>
+          Occasionally people ask me to talk in front of them with visuals. Click the image for more
+          information about the talk.
+        </p>
+      </Window>
     </div>
+    {
+      talks.map((talk, index) => (
+        <Window
+          icon="wm"
+          title={`${fileStem(talk.topic)}.exe`}
+          className={`sm:max-w-xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
+          <div class="pt-2">
+            <a href={`/blabbing/${talk.slug}/`}>
+              <Image src={talk.image} alt={talk.alt} />
+            </a>
+          </div>
+        </Window>
+      ))
+    }
   </div>
 </BaseLayout>

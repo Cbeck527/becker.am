@@ -7,6 +7,7 @@ import portrait from '@/assets/photos/MG_6238.jpg';
 import redRock from '@/assets/photos/42740014.jpg';
 import sunset from '@/assets/photos/31710024.jpg';
 import woods from '@/assets/photos/MG_6712.jpg';
+import desktop from '@/styles/desktop.module.css';
 import styles from './photos.module.css';
 
 type Photo = {
@@ -89,7 +90,7 @@ export default function PhotoGallery() {
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 pt-2 items-center">
+      <div className={desktop.desktop}>
         {photos.map((photo, index) => {
           const open = () => setOpenIndex(index);
 
@@ -108,7 +109,7 @@ export default function PhotoGallery() {
               icon="jpeg"
               title={photo.name}
               buttons={controls}
-              className="sm:max-w-2xl">
+              className={`sm:max-w-2xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
               <button
                 ref={(element) => {
                   triggerRefs.current[index] = element;

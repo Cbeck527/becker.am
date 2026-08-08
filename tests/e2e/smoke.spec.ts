@@ -216,6 +216,31 @@ test('project and talk detail pages render outbound links safely', async ({ page
   );
 });
 
+test('desktop layouts stagger windows and collapse cleanly on mobile', async ({ page }) => {
+  await page.goto('/stuff/rabbitsay/');
+
+  const projectImage = page.locator('[data-draggable-window]').filter({
+    has: page.locator('.title-bar-text', { hasText: /^rabbitsay\.jpeg$/ }),
+  });
+  const projectNotes = page.locator('[data-draggable-window]').filter({
+    has: page.locator('.title-bar-text', { hasText: /^rabbitsay\.txt - Notepad$/ }),
+  });
+  const desktopImageBox = await box(projectImage);
+  const desktopNotesBox = await box(projectNotes);
+
+  expect(desktopNotesBox.x).toBeGreaterThan(desktopImageBox.x + desktopImageBox.width);
+  expect(desktopNotesBox.y).toBeGreaterThan(desktopImageBox.y + 40);
+  expect(desktopNotesBox.height).toBeLessThan(desktopImageBox.height);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.reload();
+
+  const mobileImageBox = await box(projectImage);
+  const mobileNotesBox = await box(projectNotes);
+  expect(mobileNotesBox.x).toBeCloseTo(mobileImageBox.x, 0);
+  expect(mobileNotesBox.y).toBeGreaterThanOrEqual(mobileImageBox.y + mobileImageBox.height + 8);
+});
+
 async function box(locator: Locator) {
   const bounds = await locator.boundingBox();
   expect(bounds).not.toBeNull();

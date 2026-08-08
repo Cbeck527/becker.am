@@ -1,0 +1,41 @@
+.desktop,
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.desktop {
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 64rem) {
+  .desktop {
+    align-items: flex-start;
+    flex-flow: row wrap;
+    gap: 1rem;
+  }
+
+  .stack {
+    gap: 1rem;
+  }
+
+  .newRow {
+    flex-basis: 100%;
+    min-width: 0;
+  }
+
+  .stagger {
+    margin-block-start: 3rem;
+    margin-inline-start: 1rem;
+  }
+
+  .deepStagger {
+    margin-block-start: 8rem;
+    margin-inline-start: 1rem;
+  }
+
+  .indent {
+    margin-inline-start: 2rem;
+  }
+}

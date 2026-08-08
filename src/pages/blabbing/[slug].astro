@@ -4,6 +4,7 @@ import Window from '@/components/window';
 import { talks } from '@/data/talks';
 import { fileStem } from '@/lib/fileStem';
 import BaseLayout from '@/layouts/base.astro';
+import desktop from '@/styles/desktop.module.css';
 import styles from '@/styles/notepad.module.css';
 
 export function getStaticPaths() {
@@ -17,11 +18,14 @@ const { talk } = Astro.props;
 ---
 
 <BaseLayout title={`${talk.topic} - Chris Becker`} description={talk.alt}>
-  <div class="flex flex-wrap gap-2 pt-2">
+  <div class={desktop.desktop}>
     <Window icon="png" title={`${fileStem(talk.topic)}.jpeg`} className="sm:max-w-xl">
       <Image src={talk.image} alt={talk.alt} />
     </Window>
-    <Window icon="notepad" title={`${fileStem(talk.topic)}.txt - Notepad`} className="sm:max-w-xl">
+    <Window
+      icon="notepad"
+      title={`${fileStem(talk.topic)}.txt - Notepad`}
+      className={`sm:max-w-xl ${desktop.stagger}`}>
       <div class={styles.notepad}>
         <p class="pb-2 text-sm/4">📝 {talk.topic}</p>
         <p class="pb-2 text-sm/4">📍 {talk.location}</p>

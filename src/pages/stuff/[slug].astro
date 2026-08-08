@@ -4,6 +4,7 @@ import Window from '@/components/window';
 import { projects } from '@/data/projects';
 import { fileStem } from '@/lib/fileStem';
 import BaseLayout from '@/layouts/base.astro';
+import desktop from '@/styles/desktop.module.css';
 import styles from '@/styles/notepad.module.css';
 
 export function getStaticPaths() {
@@ -17,14 +18,14 @@ const { project } = Astro.props;
 ---
 
 <BaseLayout title={`${project.title} - Chris Becker`} description={project.alt}>
-  <div class="flex flex-wrap gap-2 pt-2">
+  <div class={desktop.desktop}>
     <Window icon="png" title={`${fileStem(project.title)}.jpeg`} className="sm:max-w-xl">
       <Image src={project.image} alt={project.alt} />
     </Window>
     <Window
       icon="notepad"
       title={`${fileStem(project.title)}.txt - Notepad`}
-      className="sm:max-w-xl">
+      className={`sm:max-w-xl ${desktop.stagger}`}>
       <div class={styles.notepad}>
         <p class="pb-2 text-sm/4">💽 {project.title}</p>
         <p class="pb-2 text-sm/4">

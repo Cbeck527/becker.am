@@ -5,40 +5,36 @@ import Socials from '@/components/socials';
 import Window from '@/components/window';
 import profileImage from '@/assets/mebw.jpg';
 import BaseLayout from '@/layouts/base.astro';
+import desktop from '@/styles/desktop.module.css';
 ---
 
 <BaseLayout title="Chris Becker">
-  <div
-    class="flex flex-col gap-2 pt-2 justify-center sm:flex-row sm:flex-wrap sm:items-center md:justify-start">
-    <div class="basis-full md:basis-auto">
-      <Cmd>
-        <p>
-          Microsoft(R) Windows 98
-          <br />
-          (C)Copyright Microsoft Corp 1981-1998.
-        </p>
+  <div class={desktop.desktop}>
+    <Cmd>
+      <p>
+        Microsoft(R) Windows 98
         <br />
-        C:\WINDOWS\SYSTEM32&gt; CHRIS_BECKER.EXE
-        <br />👷 Infrastructure @ Ro
-        <br />📸 Photographer
-        <br />🐶 Dog dad
-        <br />🔧 Tinkerer
-        <br />📍 PHL
-        <br />🔐 70FA 7961 EA5F 66A9
-      </Cmd>
-    </div>
-    <div class="md:pt-17 md:pl-3">
+        (C)Copyright Microsoft Corp 1981-1998.
+      </p>
+      <br />
+      C:\WINDOWS\SYSTEM32&gt; CHRIS_BECKER.EXE
+      <br />👷 Infrastructure @ Ro
+      <br />📸 Photographer
+      <br />🐶 Dog dad
+      <br />🔧 Tinkerer
+      <br />📍 PHL
+      <br />🔐 70FA 7961 EA5F 66A9
+    </Cmd>
+    <div class={desktop.deepStagger}>
       <Socials />
     </div>
-    <div class="sm:basis-full">
-      <div class="sm:max-w-md md:pt-7 md:pl-8">
-        <Window icon="jpeg" title="chris_becker.jpeg">
-          <Image
-            src={profileImage}
-            alt="A portrait of me, Chris becker, in black-and-white shot on film"
-          />
-        </Window>
-      </div>
+    <div class={desktop.newRow}>
+      <Window icon="jpeg" title="chris_becker.jpeg" className={`${desktop.indent} sm:max-w-md`}>
+        <Image
+          src={profileImage}
+          alt="A portrait of me, Chris becker, in black-and-white shot on film"
+        />
+      </Window>
     </div>
   </div>
 </BaseLayout>
