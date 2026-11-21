@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Prepares a fresh Amp orb: the flake's Node.js/pnpm shell, locked dependencies, and Playwright's
+# Chromium. Amp snapshots the result, and reruns this on a stale snapshot, so it must stay idempotent.
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo_root"
+
+step() {
+  local label="$1"
+  shift
+  echo "==> $label"
+  local start=$SECONDS
+  "$@"
+  echo "<== $label ($((SECONDS - start))s)"
+}
+
+# The orb image ships Nix with flakes enabled; the flake pins Node.js 24 and pnpm.
+nix_bin="$HOME/.nix-profile/bin/nix"
+
+# Agents work with uncommitted changes, so both calls skip Nix's dirty-tree warning.
+load_dev_shell() {
+  eval "$("$nix_bin" print-dev-env --option warn-dirty false "$repo_root")"
+}
+
+# Agents and supervised services start in non-interactive login shells, so export the flake's dev
+# shell there. Scoped to this checkout and skipped when a Nix shell is already active.
+persist_dev_shell() {
+  local marker="# becker.am Nix development shell"
+  if ! grep -Fqx "$marker" "$HOME/.bash_profile" 2>/dev/null; then
+    cat >>"$HOME/.bash_profile" <<EOF
+
+$marker
+if [[ -z "\${IN_NIX_SHELL:-}" && ( "\$PWD" == "$repo_root" || "\$PWD" == "$repo_root"/* ) ]]; then
+  eval "\$("$nix_bin" print-dev-env --option warn-dirty false "$repo_root")"
+fi
+EOF
+  fi
+}
+
+step "Build Nix dev shell" load_dev_shell
+step "Persist dev shell in ~/.bash_profile" persist_dev_shell
+echo "node $(node --version), pnpm $(pnpm --version)"
+
+step "Install pnpm dependencies" env CI=1 pnpm install --frozen-lockfile
+step "Install Playwright Chromium" pnpm exec playwright install chromium

@@ -21,3 +21,6 @@ test-results
 .dev.vars
 .wrangler
 worker-configuration.d.ts
+
+# Amp orb portal state
+.amp/portals/
