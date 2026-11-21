@@ -20,19 +20,17 @@ import desktop from '@/styles/desktop.module.css';
         </p>
       </Window>
     </div>
-    {
-      talks.map((talk, index) => (
-        <Window
-          icon="wm"
-          title={`${fileStem(talk.topic)}.exe`}
-          className={`sm:max-w-xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
-          <div class="pt-2">
-            <a href={`/blabbing/${talk.slug}/`}>
-              <Image src={talk.image} alt={talk.alt} />
-            </a>
-          </div>
-        </Window>
-      ))
-    }
+    {talks.map((talk, index) => (
+      <Window
+        icon="wm"
+        title={`${fileStem(talk.topic)}.exe`}
+        className={`sm:max-w-xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
+        <div class="pt-2">
+          <a href={`/blabbing/${talk.slug}/`}>
+            <Image src={talk.image} alt={talk.alt} />
+          </a>
+        </div>
+      </Window>
+    ))}
   </div>
 </BaseLayout>

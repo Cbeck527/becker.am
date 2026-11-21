@@ -31,15 +31,13 @@ const { talk } = Astro.props;
         <p class="pb-2 text-sm/4">📍 {talk.location}</p>
         <p class="pb-1 text-sm/4">🌐 Links:</p>
         <ul class="text-sm/4 pl-6 list-disc inside">
-          {
-            talk.links.map((link) => (
-              <li>
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                </a>
-              </li>
-            ))
-          }
+          {talk.links.map((link) => (
+            <li>
+              <a href={link.href} target="_blank" rel="noopener noreferrer">
+                {link.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </Window>

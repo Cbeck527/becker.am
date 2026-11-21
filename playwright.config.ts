@@ -6,7 +6,8 @@ export default defineConfig({
     baseURL: 'http://127.0.0.1:3000',
   },
   webServer: {
-    command: 'pnpm run dev --host 127.0.0.1 --port 3000',
+    // Run beside any `pnpm run dev` server instead of failing on Astro's one-server lock.
+    command: 'pnpm run dev --host 127.0.0.1 --port 3000 --ignore-lock',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
     url: 'http://127.0.0.1:3000',

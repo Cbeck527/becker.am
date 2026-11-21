@@ -20,19 +20,17 @@ import desktop from '@/styles/desktop.module.css';
         </p>
       </Window>
     </div>
-    {
-      projects.map((project, index) => (
-        <Window
-          icon="package"
-          title={`${fileStem(project.title)}.exe`}
-          className={`sm:max-w-xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
-          <div class="pt-2">
-            <a href={`/stuff/${project.slug}/`}>
-              <Image src={project.image} alt={project.alt} />
-            </a>
-          </div>
-        </Window>
-      ))
-    }
+    {projects.map((project, index) => (
+      <Window
+        icon="package"
+        title={`${fileStem(project.title)}.exe`}
+        className={`sm:max-w-xl ${index % 2 === 1 ? desktop.stagger : ''}`}>
+        <div class="pt-2">
+          <a href={`/stuff/${project.slug}/`}>
+            <Image src={project.image} alt={project.alt} />
+          </a>
+        </div>
+      </Window>
+    ))}
   </div>
 </BaseLayout>
