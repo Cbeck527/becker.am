@@ -18,11 +18,13 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "7.css": "0.21.1",
     "98.css": "^0.1.21",
     "astro": "^7.4.13",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "sharp": "^0.35.5"
+    "sharp": "^0.35.5",
+    "xp.css": "0.2.6"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",

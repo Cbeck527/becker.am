@@ -1,7 +1,7 @@
 import Window from '@/components/window';
 import styles from './cmd.module.css';
 
-const bodyClassName = [styles.cmd, 'bg-black', 'text-stone-300', 'md:min-w-175'].join(' ');
+const bodyClassName = [styles.cmd, 'text-stone-300', 'md:min-w-175'].join(' ');
 
 interface Props {
   children: React.ReactNode;

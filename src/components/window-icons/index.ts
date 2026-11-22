@@ -1,4 +1,5 @@
 import desktop from './desktop-4.png';
+import displayProperties from './display_properties-1.png';
 import executable from './executable-1.png';
 import gif from './imaggif-0.png';
 import jpeg from './imagjpeg-0.png';
@@ -12,6 +13,7 @@ import world from './world-1.png';
 
 export const windowIcons = {
   desktop,
+  displayProperties,
   executable,
   gif,
   jpeg,

@@ -13,49 +13,6 @@
   position: relative;
 }
 
-.tabItem {
-  border-top-left-radius: 3px;
-  border-top-right-radius: 3px;
-  box-shadow:
-    inset -1px 0 #0a0a0a,
-    inset 1px 1px #dfdfdf,
-    inset -2px 0 grey,
-    inset 2px 2px #fff;
-  z-index: 1;
-}
-
-.tabItemSelected {
-  background-color: silver;
-  margin-left: -3px;
-  margin-top: -2px;
-  padding-bottom: 2px;
-  position: relative;
-  z-index: 8;
-}
-
-.tabButton {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-  color: #222;
-  cursor: pointer;
-  display: block;
-  font: inherit;
-  margin: 6px;
-  min-height: auto;
-  min-width: auto;
-  padding: 0;
-  text-shadow: none;
-}
-
-.tabButton:focus-visible {
-  outline: 1px dotted #222;
-}
-
-.tabButtonActive:focus-visible {
-  outline: none;
-}
-
 .tabPanel {
   display: flex;
   flex: 1;
@@ -73,4 +30,63 @@
 .tabBody > :global(.tree-view) {
   box-sizing: border-box;
   height: 100%;
+}
+
+/* XP.css and 7.css style these tab buttons and [role=tabpanel] themselves. 98.css expects
+   li > a tabs and a .window panel, so the 98 theme copies those looks here. */
+:global([data-theme='98']) .tabItem {
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+  box-shadow:
+    inset -1px 0 #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px 0 grey,
+    inset 2px 2px #fff;
+  z-index: 1;
+}
+
+:global([data-theme='98']) .tabItemSelected {
+  background-color: silver;
+  margin-left: -3px;
+  margin-top: -2px;
+  padding-bottom: 2px;
+  position: relative;
+  z-index: 8;
+}
+
+:global([data-theme='98']) .tabButton {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #222;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  margin: 6px;
+  min-height: auto;
+  min-width: auto;
+  padding: 0;
+  text-shadow: none;
+}
+
+:global([data-theme='98']) .tabButton:focus-visible {
+  outline: 1px dotted #222;
+}
+
+:global([data-theme='98']) .tabButtonActive:focus-visible {
+  outline: none;
+}
+
+:global([data-theme='98']) .tabPanel {
+  background: silver;
+  box-shadow:
+    inset -1px -1px #0a0a0a,
+    inset 1px 1px #dfdfdf,
+    inset -2px -2px grey,
+    inset 2px 2px #fff;
+  padding: 3px;
+}
+
+:global([data-theme='98']) .tabBody {
+  margin: 8px;
 }

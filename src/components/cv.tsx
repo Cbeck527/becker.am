@@ -43,14 +43,15 @@ export default function CV() {
       title="cv.exe"
       className="w-full flex flex-col"
       bodyClassName={`${styles.body} sm:min-w-100`}>
-      <div className={styles.tabList} role="tablist" aria-label="Curriculum vitae sections">
+      <menu className={styles.tabList} role="tablist" aria-label="Curriculum vitae sections">
         {sections.map((section, index) => {
           const id = section.name.toLowerCase();
           const isActive = index === activeIndex;
 
           return (
-            <div
+            <li
               key={section.name}
+              role="presentation"
               className={`${styles.tabItem} ${isActive ? styles.tabItemSelected : ''}`}>
               <button
                 ref={(element) => {
@@ -67,16 +68,16 @@ export default function CV() {
                 onKeyDown={(event) => onKeyDown(event, index)}>
                 {section.name}
               </button>
-            </div>
+            </li>
           );
         })}
-      </div>
+      </menu>
       <div
         id={`${activeId}-panel`}
-        className={`window ${styles.tabPanel}`}
+        className={styles.tabPanel}
         role="tabpanel"
         aria-labelledby={`${activeId}-tab`}>
-        <div className={`window-body ${styles.tabBody}`}>{active.content}</div>
+        <div className={styles.tabBody}>{active.content}</div>
       </div>
     </Window>
   );

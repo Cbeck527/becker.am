@@ -1,4 +1,7 @@
 ---
+import win7 from '7.css/dist/7.css?url';
+import win98 from '98.css/dist/98.css?url';
+import winXP from 'xp.css/dist/XP.css?url';
 import Nav from '@/components/nav';
 import '@/styles/global.css';
 
@@ -8,16 +11,55 @@ interface Props {
 }
 
 const { title, description = title } = Astro.props;
+
+const themes = { '98': win98, xp: winXP, '7': win7 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="98">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/icon.png" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {Object.entries(themes).map(([theme, href]) => (
+      <link rel="stylesheet" href={href} data-theme-stylesheet={theme} disabled={theme !== '98'} />
+    ))}
+    <script is:inline>
+      // Runs before first paint so a saved theme from display.cpl never flashes the 98 look.
+      function applyTheme(theme) {
+        document.documentElement.dataset.theme = theme;
+        for (const link of document.querySelectorAll('link[data-theme-stylesheet]')) {
+          link.disabled = link.dataset.themeStylesheet !== theme;
+        }
+      }
+
+      let savedTheme = null;
+      try {
+        savedTheme = localStorage.getItem('theme');
+      } catch {
+        // Storage can be blocked; keep the default theme.
+      }
+      if (document.querySelector(`link[data-theme-stylesheet="${savedTheme}"]`)) {
+        applyTheme(savedTheme);
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        const picker = document.querySelector('[data-theme-picker]');
+        if (!picker) return;
+
+        picker.value = document.documentElement.dataset.theme;
+        picker.addEventListener('change', () => {
+          applyTheme(picker.value);
+          try {
+            localStorage.setItem('theme', picker.value);
+          } catch {
+            // The theme still applies to this page.
+          }
+        });
+      });
+    </script>
   </head>
   <body class="p-2 sm:p-4">
     <Nav />

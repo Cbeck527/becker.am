@@ -22,6 +22,42 @@ test('home nav and external links render safely', async ({ page }) => {
   }
 });
 
+test('display.cpl switches themes and remembers the choice across pages', async ({ page }) => {
+  await page.goto('/');
+
+  const picker = page.getByLabel('Theme:');
+  const homeButton = page.getByRole('link', { name: 'Home' });
+  const enabledThemes = () =>
+    page.evaluate(() =>
+      [...document.querySelectorAll<HTMLLinkElement>('link[data-theme-stylesheet]')]
+        .filter((link) => !link.disabled)
+        .map((link) => link.dataset.themeStylesheet),
+    );
+
+  await expect(picker).toHaveValue('98');
+  await expect(homeButton).toHaveCSS('border-radius', '0px');
+
+  await picker.selectOption({ label: 'Windows XP' });
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'xp');
+  expect(await enabledThemes()).toEqual(['xp']);
+  await expect(homeButton).toHaveCSS('border-radius', '3px');
+  expect((await box(page.locator('nav .title-bar'))).height).toBe(28);
+  await expect(page.getByRole('button', { name: 'Blog' })).not.toHaveCSS('font-family', /MSW98UI/);
+
+  await page.goto('/about/');
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'xp');
+  expect(await enabledThemes()).toEqual(['xp']);
+
+  await page.goto('/');
+  await expect(picker).toHaveValue('xp');
+
+  await picker.selectOption({ label: 'Windows 98' });
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', '98');
+  expect(await enabledThemes()).toEqual(['98']);
+  await expect(homeButton).toHaveCSS('border-radius', '0px');
+});
+
 test('windows move only by their title bars and remain in view', async ({ page }) => {
   await page.goto('/');
 

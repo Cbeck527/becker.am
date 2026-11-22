@@ -48,3 +48,58 @@
 .label {
   padding: 12px;
 }
+
+/* XP.css and 7.css only style real buttons, so links mirror their button styles. */
+:global([data-theme='xp']) .button {
+  background: linear-gradient(180deg, #fff, #ecebe5 86%, #d8d0c4);
+  border: 1px solid #003c74;
+  border-radius: 3px;
+  box-shadow: none;
+}
+
+:global([data-theme='xp']) .button:hover:not(:disabled) {
+  box-shadow:
+    inset -1px 1px #fff0cf,
+    inset 1px 2px #fdd889,
+    inset -2px 2px #fbc761,
+    inset 2px -2px #e5a01a;
+}
+
+:global([data-theme='xp']) .button:active:not(:disabled) {
+  background: linear-gradient(180deg, #cdcac3, #e3e3db 8%, #e5e5de 94%, #f2f2f1);
+  box-shadow: none;
+}
+
+:global([data-theme='xp']) .button:disabled {
+  background: #f4f4f0;
+  border-color: #c9c7ba;
+  color: #a19f92;
+  text-shadow: none;
+}
+
+:global([data-theme='7']) .button {
+  background: var(--w7-el-grad);
+  border: 1px solid var(--w7-el-bd);
+  border-radius: var(--w7-el-bdr);
+  box-shadow: var(--w7-el-sd);
+  color: var(--w7-el-c);
+  font: var(--w7-font);
+}
+
+:global([data-theme='7']) .button:hover:not(:disabled) {
+  background: var(--w7-el-grad-h);
+  border-color: var(--w7-el-bd-h);
+}
+
+:global([data-theme='7']) .button:active:not(:disabled) {
+  background: var(--w7-el-grad-a);
+  border-color: var(--w7-el-bd-a);
+  box-shadow: var(--w7-el-sd-a);
+}
+
+:global([data-theme='7']) .button:disabled {
+  background: var(--w7-el-bg-d);
+  border-color: var(--w7-el-bd-d);
+  color: var(--w7-el-c-d);
+  text-shadow: none;
+}
