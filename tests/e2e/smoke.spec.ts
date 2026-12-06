@@ -66,6 +66,8 @@ test('windows move only by their title bars and remain in view', async ({ page }
   });
   const titleBar = cmdWindow.locator('[data-window-drag-handle]');
   const body = cmdWindow.locator('.window-body');
+
+  await expect(titleBar.locator('.title-bar-text')).toHaveCSS('cursor', 'default');
   const start = await box(cmdWindow);
   const bodyBox = await box(body);
 
