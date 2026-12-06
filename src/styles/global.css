@@ -25,16 +25,13 @@ body {
 }
 
 /* display.cpl wallpapers. Browsers fetch a background image only when its rule applies,
-   so 98 and 7 visitors never download Bliss. */
+   so each theme downloads only its own wallpaper. */
 [data-theme='xp'] body {
   background: #5a8a2c url('../assets/bliss.webp') center / cover fixed;
 }
 
-/* Harmony for 7, drawn with gradients. */
 [data-theme='7'] body {
-  background:
-    radial-gradient(ellipse 60% 45% at 55% 45%, #7ad3ff80, transparent 70%) fixed,
-    radial-gradient(ellipse at 50% 40%, #2f8fd0, #0b4f8c 55%, #04213f) fixed;
+  background: #1a8be0 url('../assets/windows7.webp') center / cover fixed;
 }
 
 /* XP.css sizes title bars as content-box (21px plus padding); Tailwind makes them border-box. */
