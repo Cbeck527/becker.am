@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import CV from '@/components/cv';
+import ResumeIcon from '@/components/resumeIcon';
 import Window from '@/components/window';
 import cbwa from '@/assets/about/cbwa.png';
 import BaseLayout from '@/layouts/base.astro';
@@ -33,9 +34,14 @@ import styles from '@/styles/notepad.module.css';
           </p>
         </div>
       </Window>
-      <Window icon="gif" title="chris_becker.gif" className={`${desktop.indent} sm:max-w-md`}>
-        <Image src={cbwa} alt="1998-style word art that says Chris Becker" />
-      </Window>
+      <div class="flex flex-col items-start gap-2 sm:flex-row sm:gap-4">
+        <Window icon="gif" title="chris_becker.gif" className={`${desktop.indent} sm:max-w-md`}>
+          <Image src={cbwa} alt="1998-style word art that says Chris Becker" />
+        </Window>
+        <div class="shrink-0">
+          <ResumeIcon />
+        </div>
+      </div>
     </div>
   </div>
 </BaseLayout>

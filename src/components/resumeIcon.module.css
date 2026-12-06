@@ -1,0 +1,102 @@
+/* A desktop shortcut: an icon over a white label, drawn the way each theme's desktop draws it. */
+.desktopIcon {
+  align-items: center;
+  color: #fff;
+  cursor: default;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 2px;
+  text-decoration: none;
+  width: 76px;
+}
+
+.desktopIcon:visited,
+.desktopIcon:hover,
+.desktopIcon:focus {
+  color: #fff;
+  text-decoration: none;
+}
+
+.desktopIcon:focus {
+  outline: none;
+}
+
+.icon98,
+.iconXP,
+.icon7 {
+  display: none;
+}
+
+.label {
+  line-height: 1.2;
+  padding: 1px 2px;
+  text-align: center;
+}
+
+:global([data-theme='98']) .icon98 {
+  display: block;
+  height: 48px;
+  width: 48px;
+}
+
+:global([data-theme='98']) .label {
+  font:
+    12px 'MSW98UI',
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: none;
+}
+
+:global([data-theme='98']) .desktopIcon:focus-visible .label,
+:global([data-theme='98']) .desktopIcon:active .label {
+  background: navy;
+  outline: 1px dotted #ff0;
+}
+
+:global([data-theme='xp']) .iconXP {
+  display: block;
+  height: 48px;
+  width: 48px;
+}
+
+:global([data-theme='xp']) .label {
+  font:
+    11px Tahoma,
+    'Noto Sans',
+    sans-serif;
+  text-shadow: 1px 1px 1px #000;
+}
+
+:global([data-theme='xp']) .desktopIcon:focus-visible .label,
+:global([data-theme='xp']) .desktopIcon:active .label {
+  background: #316ac5;
+  text-shadow: none;
+}
+
+:global([data-theme='7']) .icon7 {
+  display: block;
+  height: 48px;
+  width: 48px;
+}
+
+:global([data-theme='7']) .desktopIcon {
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+:global([data-theme='7']) .label {
+  font:
+    9pt 'Segoe UI',
+    'Noto Sans',
+    sans-serif;
+  text-shadow:
+    0 0 3px #000,
+    0 1px 2px #000;
+}
+
+:global([data-theme='7']) .desktopIcon:hover,
+:global([data-theme='7']) .desktopIcon:focus-visible {
+  background: linear-gradient(#ffffff33, #ffffff1a);
+  border-color: #ffffff80;
+}

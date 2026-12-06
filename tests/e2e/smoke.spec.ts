@@ -27,6 +27,7 @@ test('display.cpl switches themes and remembers the choice across pages', async 
 
   const picker = page.getByLabel('Theme:');
   const homeButton = page.getByRole('link', { name: 'Home' });
+  const resumeIcon = page.getByRole('link', { name: 'Resume.pdf' }).locator('img:visible');
   const enabledThemes = () =>
     page.evaluate(() =>
       [...document.querySelectorAll<HTMLLinkElement>('link[data-theme-stylesheet]')]
@@ -36,12 +37,14 @@ test('display.cpl switches themes and remembers the choice across pages', async 
 
   await expect(picker).toHaveValue('98');
   await expect(homeButton).toHaveCSS('border-radius', '0px');
+  await expect(resumeIcon).toHaveAttribute('src', /pdf-98/);
 
   await picker.selectOption({ label: 'Windows XP' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'xp');
   expect(await enabledThemes()).toEqual(['xp']);
   await expect(homeButton).toHaveCSS('border-radius', '3px');
   expect((await box(page.locator('nav .title-bar'))).height).toBe(28);
+  await expect(resumeIcon).toHaveAttribute('src', /pdf-xp/);
   await expect(page.getByRole('button', { name: 'Blog' })).not.toHaveCSS('font-family', /MSW98UI/);
 
   await page.goto('/about/');
@@ -50,6 +53,9 @@ test('display.cpl switches themes and remembers the choice across pages', async 
 
   await page.goto('/');
   await expect(picker).toHaveValue('xp');
+
+  await picker.selectOption({ label: 'Windows 7' });
+  await expect(resumeIcon).toHaveAttribute('src', /pdf-7/);
 
   await picker.selectOption({ label: 'Windows 98' });
   await page.reload();
@@ -153,6 +159,43 @@ test('windows support touch-style pointer dragging', async ({ page }) => {
   const moved = await navWindow.boundingBox();
   expect(moved?.x).toBeGreaterThan(start.x + 70);
   expect(moved?.y).toBeGreaterThan(start.y + 50);
+});
+
+test('desktop icons drag without opening and still open on a click', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    document.addEventListener('click', (event) => {
+      document.body.dataset.lastClickPrevented = String(event.defaultPrevented);
+    });
+  });
+
+  const resumeIcon = page.getByRole('link', { name: 'Resume.pdf' });
+  const resume = await page.request.get((await resumeIcon.getAttribute('href'))!);
+  expect(resume.ok()).toBe(true);
+  expect(resume.headers()['content-type']).toBe('application/pdf');
+  const start = await box(resumeIcon);
+
+  await dragFrom(page, { x: start.x + 20, y: start.y + 20 }, { x: -120, y: 40 });
+
+  const moved = await box(resumeIcon);
+  expect(moved.x).toBeLessThan(start.x - 110);
+  expect(moved.y).toBeGreaterThan(start.y + 30);
+  await expect(page.locator('body')).toHaveAttribute('data-last-click-prevented', 'true');
+
+  await page.evaluate(() => {
+    document.addEventListener('click', (event) => event.preventDefault(), { once: true });
+  });
+  await resumeIcon.click();
+  await expect(page.locator('body')).toHaveAttribute('data-last-click-prevented', 'false');
+
+  await page.goto('/about/');
+  const gifWindow = page.locator('[data-draggable-window]').filter({
+    has: page.locator('.title-bar-text', { hasText: /^chris_becker\.gif$/ }),
+  });
+  const gifBox = await box(gifWindow);
+  const aboutIconBox = await box(resumeIcon);
+  expect(aboutIconBox.x).toBeGreaterThan(gifBox.x + gifBox.width);
+  expect(aboutIconBox.y).toBeCloseTo(gifBox.y, 0);
 });
 
 test('cv tabs support keyboard navigation', async ({ page }) => {

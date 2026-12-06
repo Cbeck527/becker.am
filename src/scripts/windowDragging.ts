@@ -3,6 +3,8 @@ const handleSelector = '[data-window-drag-handle]';
 const controlsSelector = '.title-bar-controls';
 const frontClass = 'window-front';
 const draggingClass = 'window-dragging';
+// Pointer travel, in pixels, that turns a press into a drag instead of a click.
+const dragThreshold = 3;
 
 type Point = {
   x: number;
@@ -14,10 +16,13 @@ type Drag = {
   pointerId: number;
   start: Point;
   offset: Point;
+  moved: boolean;
 };
 
 const offsets = new Map<HTMLElement, Point>();
 let drag: Drag | undefined;
+// A drag that ends on a link must not also follow it; a plain click still does.
+let suppressClickOn: HTMLElement | undefined;
 
 document.addEventListener('pointerdown', startDrag);
 document.addEventListener('pointermove', moveDrag);
@@ -25,6 +30,7 @@ document.addEventListener('pointerup', stopDrag);
 document.addEventListener('pointercancel', stopDrag);
 window.addEventListener('blur', endDrag);
 window.addEventListener('resize', fitMovedWindows);
+document.addEventListener('click', suppressDragClick, true);
 
 function startDrag(event: PointerEvent) {
   if (drag || !event.isPrimary || event.button !== 0) {
@@ -48,6 +54,7 @@ function startDrag(event: PointerEvent) {
     pointerId: event.pointerId,
     start: { x: event.clientX, y: event.clientY },
     offset,
+    moved: false,
   };
 
   document.querySelector(`.${frontClass}`)?.classList.remove(frontClass);
@@ -61,10 +68,11 @@ function moveDrag(event: PointerEvent) {
     return;
   }
 
-  const point = fit(drag.panel, {
-    x: drag.offset.x + event.clientX - drag.start.x,
-    y: drag.offset.y + event.clientY - drag.start.y,
-  });
+  const dx = event.clientX - drag.start.x;
+  const dy = event.clientY - drag.start.y;
+  drag.moved ||= Math.hypot(dx, dy) > dragThreshold;
+
+  const point = fit(drag.panel, { x: drag.offset.x + dx, y: drag.offset.y + dy });
 
   move(drag.panel, point);
 }
@@ -74,7 +82,23 @@ function stopDrag(event: PointerEvent) {
     return;
   }
 
+  if (drag.moved) {
+    // The click follows pointerup in the same task, so clear the guard afterwards in case
+    // the pointer was released somewhere that produces no click.
+    suppressClickOn = drag.panel;
+    setTimeout(() => {
+      suppressClickOn = undefined;
+    });
+  }
+
   endDrag();
+}
+
+function suppressDragClick(event: MouseEvent) {
+  if (suppressClickOn && event.target instanceof Node && suppressClickOn.contains(event.target)) {
+    event.preventDefault();
+  }
+  suppressClickOn = undefined;
 }
 
 function endDrag() {
