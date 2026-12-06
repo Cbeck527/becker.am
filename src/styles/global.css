@@ -24,13 +24,13 @@ body {
   background-color: #008080;
 }
 
-/* display.cpl themes: Bliss for XP and Harmony for 7, drawn with gradients. */
+/* display.cpl wallpapers. Browsers fetch a background image only when its rule applies,
+   so 98 and 7 visitors never download Bliss. */
 [data-theme='xp'] body {
-  background:
-    radial-gradient(ellipse 140% 55% at 30% 100%, #4f9a2c 60%, transparent 60.5%) fixed,
-    linear-gradient(#2a62d8, #6ea6f0 50%, #b7dcff 75%) fixed;
+  background: #5a8a2c url('../assets/bliss.webp') center / cover fixed;
 }
 
+/* Harmony for 7, drawn with gradients. */
 [data-theme='7'] body {
   background:
     radial-gradient(ellipse 60% 45% at 55% 45%, #7ad3ff80, transparent 70%) fixed,
