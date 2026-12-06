@@ -2,7 +2,7 @@ name: pr
 
 on:
   push:
-    branches: [trunk]
+    branches: [main]
   pull_request:
     types: [opened, synchronize, reopened]
 
